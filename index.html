@@ -143,30 +143,50 @@ details .db{padding:0 14px 6px}
 .plan ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2);line-height:1.65}
 .note{font-size:14px;border-radius:12px;padding:11px 13px;line-height:1.45;margin-bottom:14px;background:#FBF0D2;color:#5E4706;border:1px solid #F0DDA0}
 .linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--field);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
+
+/* ---------- termo e anúncios ---------- */
+.termo{background:#F3F6F1;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--ink2);max-height:190px;overflow:auto;margin:0 0 12px}
+.termo b{color:var(--ink)}.termo p{margin:6px 0 0}
+.adspace{height:0}.adspace.on{height:84px}
+.adfoot{position:fixed;left:0;right:0;bottom:0;max-width:460px;margin:0 auto;padding:6px 12px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:30}
+.adfoot a{position:relative;display:flex;align-items:center;justify-content:center;height:64px;border-radius:12px;background:#fff;border:1px solid var(--line);overflow:hidden;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:600;cursor:pointer}
+.adfoot img{width:100%;height:100%;object-fit:cover}.adfoot img:not([src]){display:none}
+.adtag{position:absolute;top:4px;left:6px;font-size:10.5px;font-weight:700;background:#ffffffd9;color:var(--ink2);padding:1px 6px;border-radius:6px}
+.adtxt:empty{display:none}
+.adsplash{position:fixed;inset:0;z-index:70;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+.adsplash a{display:block;width:100%;max-width:420px}
+.adsplash img{width:100%;max-height:70vh;object-fit:contain;border-radius:16px;display:block}
+.adtag2{color:#D8E3D5;font-size:13px;font-weight:600}
+.adsplash .btn{background:#fff;color:var(--ink);min-width:200px}
 </style></head>
 <body><div class="wrap">
 
 <!-- 1. Entrada pelo CPF -->
 <section class="screen hide" id="scrLogin"><div class="panel">
  <div class="brand"><img src="icon-192.png" alt=""><div><b>Soja Referência</b><span>O preço da soja na sua cidade, pelo porto</span></div></div>
- <h2>Entre com seu CPF</h2>
- <p class="lead">É só uma vez. Depois o app abre direto no preço.</p>
+ <h2>Entre com CPF e telefone</h2>
+ <p class="lead">É só uma vez. Depois o app abre direto no preço. O uso é gratuito.</p>
  <div class="field"><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
- <label class="check"><input type="checkbox" id="aceite"><span>Entendo que os valores são <b>preços de referência</b>, calculados a partir de cotações públicas, e não são oferta de compra, recomendação ou garantia de preço.</span></label>
+ <div class="field"><label for="tel">Telefone (celular com DDD)</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(43) 99999-9999" maxlength="15"></div>
+ <div class="termo" id="termoTxt"><b>Termo de ciência</b>
+  <p>Os valores mostrados neste aplicativo são <b>preços de referência</b>, calculados automaticamente a partir de cotações públicas (Bolsa de Chicago, B3, câmbio e prêmio de porto) e dos custos informados por você. Podem ter atrasos, falhas ou diferenças em relação ao mercado.</p>
+  <p>Não são oferta de compra, recomendação de venda nem garantia de preço. <b>O Soja Referência não se responsabiliza pelos valores exibidos em tela nem por decisões tomadas com base neles.</b> Confirme sempre o preço com o comprador antes de negociar.</p>
+  <p>Seu CPF e telefone identificam seu acesso e ficam registrados junto com a data deste aceite.</p></div>
+ <label class="check"><input type="checkbox" id="aceite"><span>Li e aceito o termo de ciência.</span></label>
  <div class="err" id="loginErr"></div>
- <button class="btn wide" id="btnLogin" type="button">Entrar</button>
- <p class="disc" style="text-align:center">Seu CPF fica salvo só neste aparelho.</p>
+ <button class="btn wide" id="btnLogin" type="button">Aceitar e entrar</button>
 </div></section>
 
 <!-- 2. Acesso -->
 <section class="screen hide" id="scrPlano"><div class="panel">
  <div class="brand"><img src="icon-192.png" alt=""><div><b>Soja Referência</b><span id="planoCpf">CPF</span></div></div>
  <h2 id="planoTitulo">Seu acesso</h2>
- <div class="plan"><b>Plano anual</b><div class="price2" id="planoPreco">Ativo</div>
+ <div class="plan"><b>Acesso</b><div class="price2" id="planoPreco">Gratuito</div>
   <ul><li>Preço do contrato de hoje e do futuro</li><li>CBOT, dólar e prêmio atualizados</li><li>Seu porto e sua cidade salvos</li></ul></div>
  <div class="note" id="planoNota"></div>
  <button class="btn wide" id="btnPlano" type="button">Continuar</button>
- <button class="linkbtn" id="trocarCpf" type="button">Usar outro CPF</button>
+ <button class="linkbtn" id="verTermo" type="button">Ver o termo de ciência</button>
+ <button class="linkbtn" id="trocarCpf" type="button" style="margin-top:6px">Sair e usar outro CPF</button>
 </div></section>
 
 <!-- 3. Praça -->
@@ -218,6 +238,15 @@ details .db{padding:0 14px 6px}
 
  <button class="more" type="button" data-g="gDet">Como o preço foi calculado <span>›</span></button>
  <p class="disc">Os valores são <b>preços de referência</b>, calculados com cotações públicas (CBOT, B3, câmbio e prêmio) e os custos que você informa. Não são oferta, recomendação ou garantia de preço. Confirme com o comprador antes de negociar.</p>
+ <div class="adspace" id="adSpace"></div>
+</div>
+
+<!-- anúncios -->
+<div class="adfoot hide" id="adFoot"><a id="adFootLink" target="_blank" rel="noopener sponsored"><span class="adtag">Anúncio</span><img id="adFootImg" alt=""><span id="adFootTxt" class="adtxt"></span></a></div>
+<div class="adsplash hide" id="adSplash" role="dialog" aria-label="Patrocínio">
+ <span class="adtag2">Patrocínio</span>
+ <a id="adSplashLink" target="_blank" rel="noopener sponsored"><img id="adSplashImg" alt=""></a>
+ <button class="btn" id="adSkip" type="button">Ir para o preço</button>
 </div>
 
 <!-- gaveta de ajustes -->
@@ -307,7 +336,9 @@ const PORTOS=[
  {id:'santarem',nome:'Santarém',uf:'PA',reg:'Norte e Nordeste (Arco Norte)'},{id:'santana',nome:'Santana',uf:'AP',reg:'Norte e Nordeste (Arco Norte)'},
  {id:'itacoatiara',nome:'Itacoatiara',uf:'AM',reg:'Norte e Nordeste (Arco Norte)'}];
 const PORTO_ONLINE='paranagua'; // único porto com prêmio publicado gratuitamente (FAEP/CMA)
-const ACESSO_DIAS=365; // por enquanto sem cobrança: CPF válido libera o plano anual automaticamente
+const ACESSO_DIAS=365; // reservado para o plano anual (cobrança futura)
+const TERMO_VERSAO='v1-2026-11-30'; // mude a versão quando o texto do termo mudar: todos aceitam de novo
+const PLANO_ATUAL='gratuito';
 let cfg=null, acesso=null;
 const jget=k=>{try{return JSON.parse(store.get(k)||'null')}catch(e){return null}};
 const jset=(k,v)=>store.set(k,JSON.stringify(v));
@@ -507,43 +538,60 @@ function cpfValido(c){c=soDig(c);if(c.length!==11||/^(\d)\1{10}$/.test(c))return
 const cpfMask=c=>{c=soDig(c).slice(0,11);return c.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')};
 const cpfOculto=c=>'***.'+c.slice(3,6)+'.'+c.slice(6,9)+'-**';
 const dataBR=iso=>new Date(iso).toLocaleDateString('pt-BR');
-function show(id){['scrLogin','scrPlano','scrConfig','appMain'].forEach(x=>$(x).classList.toggle('hide',x!==id));window.scrollTo(0,0)}
-function acessoValido(){return acesso&&acesso.validoAte&&new Date(acesso.validoAte)>new Date()}
+function show(id){['scrLogin','scrPlano','scrConfig','appMain'].forEach(x=>$(x).classList.toggle('hide',x!==id));if(id!=='appMain')$('adFoot').classList.add('hide');window.scrollTo(0,0)}
+function acessoValido(){if(!acesso)return false;if(acesso.plano==='gratuito')return true;return acesso.validoAte&&new Date(acesso.validoAte)>new Date()}
+function precisaAceite(){return !acesso||!acesso.cpf||!acesso.telefone||acesso.termo!==TERMO_VERSAO}
 let appIniciado=false;
 function rotear(){
  acesso=jget('acesso');cfg=jget('cfg');
- if(!acesso||!acesso.cpf){show('scrLogin');return}
+ if(precisaAceite()){if(acesso&&acesso.cpf){$('cpf').value=cpfMask(acesso.cpf);if(acesso.telefone)$('tel').value=telMask(acesso.telefone)}show('scrLogin');return}
  if(!acessoValido()){abrirPlano();return}
  if(!cfg||!cfg.cidadeId){abrirConfig(false);return}
  abrirApp();
 }
 // 1. CPF
 $('cpf').addEventListener('input',e=>{e.target.value=cpfMask(e.target.value);$('loginErr').textContent=''});
+const telMask=t=>{t=soDig(t).slice(0,11);if(t.length<3)return t.length?'('+t:'';if(t.length<=6)return '('+t.slice(0,2)+') '+t.slice(2);if(t.length<=10)return '('+t.slice(0,2)+') '+t.slice(2,6)+'-'+t.slice(6);return '('+t.slice(0,2)+') '+t.slice(2,7)+'-'+t.slice(7)};
+const telValido=t=>{t=soDig(t);return (t.length===11&&t[2]==='9'||t.length===10)&&+t.slice(0,2)>=11};
+const telOculto=t=>'('+t.slice(0,2)+') *****-'+t.slice(-4);
+$('tel').addEventListener('input',e=>{e.target.value=telMask(e.target.value);$('loginErr').textContent=''});
 $('btnLogin').addEventListener('click',()=>{
- const c=soDig($('cpf').value);
+ const c=soDig($('cpf').value),t=soDig($('tel').value);
  if(!cpfValido(c)){$('loginErr').textContent='CPF inválido. Confira os números.';return}
- if(!$('aceite').checked){$('loginErr').textContent='Marque que entende que os valores são preços de referência.';return}
- const ant=jget('acesso');
- acesso=(ant&&ant.cpf===c&&ant.plano==='anual')?ant:{cpf:c,plano:'anual',status:'aprovado',criadoEm:new Date().toISOString(),validoAte:new Date(Date.now()+ACESSO_DIAS*864e5).toISOString()};
- acesso.aceiteReferencia=new Date().toISOString();jset('acesso',acesso);rotear();
+ if(!telValido(t)){$('loginErr').textContent='Telefone inválido. Use o celular com DDD.';return}
+ if(!$('aceite').checked){$('loginErr').textContent='Para entrar, marque que leu e aceita o termo de ciência.';return}
+ const agora=new Date().toISOString(),ant=jget('acesso');
+ // registro do aceite: cada CPF + telefone guarda a data em que aceitou cada versão do termo
+ const log=jget('aceites')||[];
+ log.push({cpf:c,telefone:t,termo:TERMO_VERSAO,aceitoEm:agora,aparelho:(navigator.userAgent||'').slice(0,160)});
+ jset('aceites',log);
+ acesso={cpf:c,telefone:t,plano:PLANO_ATUAL,status:'ativo',criadoEm:(ant&&ant.cpf===c&&ant.criadoEm)||agora,termo:TERMO_VERSAO,aceitoEm:agora};
+ jset('acesso',acesso);
+ if(window.registrarAceiteServidor)window.registrarAceiteServidor(log[log.length-1]); // ponto de ligação com o servidor (próxima etapa)
+ rotear();
 });
 // 2. Acesso
 function abrirPlano(){
- $('planoCpf').textContent='CPF '+cpfOculto(acesso.cpf);
- if(acessoValido()){
-  $('planoTitulo').textContent='Seu acesso';$('planoPreco').textContent='Ativo';
-  $('planoNota').textContent='Plano anual ativo para este CPF até '+dataBR(acesso.validoAte)+'.';$('planoNota').style.cssText='color:#1a6b3e;background:#e7f6ec;border-color:#bfe5cc';
-  $('btnPlano').textContent=cfg&&cfg.cidadeId?'Voltar ao preço referência':'Continuar';$('btnPlano').disabled=false;
+ $('planoCpf').textContent='CPF '+cpfOculto(acesso.cpf)+(acesso.telefone?' · '+telOculto(acesso.telefone):'');
+ const quando=acesso.aceitoEm?new Date(acesso.aceitoEm).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'—';
+ if(acesso.plano==='gratuito'){
+  $('planoTitulo').textContent='Seu acesso';$('planoPreco').textContent='Gratuito';
+  $('planoNota').textContent='Termo de ciência aceito em '+quando+'.';$('planoNota').style.cssText='color:#1a6b3e;background:#e7f6ec;border-color:#bfe5cc';
+  $('btnPlano').textContent=cfg&&cfg.cidadeId?'Voltar ao preço':'Continuar';
+ }else if(acessoValido()){
+  $('planoTitulo').textContent='Seu acesso';$('planoPreco').textContent='Plano anual';
+  $('planoNota').textContent='Ativo até '+dataBR(acesso.validoAte)+'. Termo aceito em '+quando+'.';
+  $('btnPlano').textContent=cfg&&cfg.cidadeId?'Voltar ao preço':'Continuar';
  }else{
-  $('planoTitulo').textContent='Acesso expirado';
-  $('planoPreco').textContent='Vencido';
+  $('planoTitulo').textContent='Acesso expirado';$('planoPreco').textContent='Vencido';
   $('planoNota').textContent='Seu plano anual venceu em '+dataBR(acesso.validoAte)+'.';
-  $('btnPlano').textContent='Renovar acesso';$('btnPlano').disabled=false;
+  $('btnPlano').textContent='Renovar acesso';
  }
  show('scrPlano');
 }
-$('btnPlano').addEventListener('click',()=>{if(!acessoValido()){acesso.validoAte=new Date(Date.now()+ACESSO_DIAS*864e5).toISOString();acesso.renovadoEm=new Date().toISOString();jset('acesso',acesso)}rotear()});
-$('trocarCpf').addEventListener('click',e=>{e.preventDefault();if(confirmar('Sair deste CPF neste aparelho?')){store.del('acesso');$('cpf').value='';$('aceite').checked=false;rotear()}});
+$('btnPlano').addEventListener('click',()=>rotear());
+$('verTermo').addEventListener('click',()=>{alert($('termoTxt').innerText)});
+$('trocarCpf').addEventListener('click',e=>{e.preventDefault();if(confirmar('Sair deste CPF neste aparelho?')){store.del('acesso');$('cpf').value='';$('tel').value='';$('aceite').checked=false;rotear()}});
 function confirmar(msg){try{return window.confirm(msg)}catch(e){return true}}
 // 3. Praça: porto, estado e cidade (IBGE)
 let cidadesUF=[];
@@ -594,7 +642,7 @@ $('pillConta').addEventListener('click',()=>abrirPlano());
 function aplicarPraca(){
  const pt=porto();
  $('rotaTxt').textContent=cfg.cidade+'/'+cfg.uf+' → '+pt.nome;
- $('contaTxt').textContent=cpfOculto(acesso.cpf)+' · até '+dataBR(acesso.validoAte);
+ $('contaTxt').textContent=cpfOculto(acesso.cpf)+(acesso.plano==='gratuito'?' · acesso gratuito':' · até '+dataBR(acesso.validoAte));
  $('hdrSub').textContent=cfg.cidade+'/'+cfg.uf+' · via porto de '+pt.nome+'/'+pt.uf+' · grão limpo e seco';
  $('basisLabel').firstChild.textContent='Prêmio '+pt.nome+' (¢ US$/bu)';
  $('freteLabel').firstChild.textContent='Frete até '+pt.nome+' (R$/t)';
@@ -605,7 +653,7 @@ function aplicarPraca(){
  showRefs();
 }
 function abrirApp(){
- show('appMain');aplicarPraca();
+ show('appMain');aplicarPraca();mostrarEntrada();mostrarRodape();
  if(!appIniciado){appIniciado=true;buildMonths();calc();}
  fetchAll();
 }
@@ -679,6 +727,38 @@ function renderChips(){
  document.addEventListener('input',later);document.addEventListener('change',later);
  new MutationObserver(renderChips).observe($('month'),{childList:true,characterData:true,subtree:true});
  $('tabAtual').addEventListener('click',later);$('tabFut').addEventListener('click',()=>setTimeout(renderChips,0));}
+
+// ================= ANÚNCIOS (anuncios.json) =================
+let ADS=null,splashFeito=false;
+async function carregarAnuncios(){
+ if(ADS)return ADS;
+ try{ADS=await getJSON('anuncios.json?t='+Date.now())}catch(e){ADS=null}
+ if(!ADS||typeof ADS!=='object')ADS={};if(!Array.isArray(ADS.entrada))ADS.entrada=[];if(!Array.isArray(ADS.rodape))ADS.rodape=[];
+ return ADS;
+}
+function escolherAnuncio(lista){
+ const hoje=new Date().toISOString().slice(0,10),uf=cfg&&cfg.uf;
+ const ok=(lista||[]).filter(a=>a&&a.ativo!==false&&a.imagem&&(!a.ate||a.ate>=hoje)&&(!a.de||a.de<=hoje)&&(!a.ufs||!a.ufs.length||a.ufs.includes(uf)));
+ return ok.length?ok[Math.floor(Math.random()*ok.length)]:null;
+}
+async function mostrarRodape(){
+ const ads=await carregarAnuncios(),a=escolherAnuncio(ads.rodape),lk=$('adFootLink'),img=$('adFootImg');
+ if(a){img.src=a.imagem;img.alt=a.nome||'Anúncio';$('adFootTxt').textContent='';a.link?lk.href=a.link:lk.removeAttribute('href');}
+ else if(ads.vaga_texto){img.removeAttribute('src');$('adFootTxt').textContent=ads.vaga_texto;ads.vaga_link?lk.href=ads.vaga_link:lk.removeAttribute('href');}
+ else{$('adFoot').classList.add('hide');$('adSpace').classList.remove('on');return}
+ $('adFoot').classList.remove('hide');$('adSpace').classList.add('on');
+}
+async function mostrarEntrada(){
+ if(splashFeito)return;splashFeito=true;
+ const a=escolherAnuncio((await carregarAnuncios()).entrada);if(!a)return;
+ const sp=$('adSplash'),img=$('adSplashImg'),lk=$('adSplashLink'),bt=$('adSkip');
+ img.src=a.imagem;img.alt=a.nome||'Patrocínio';a.link?lk.href=a.link:lk.removeAttribute('href');
+ let s=Math.max(1,Math.min(5,+a.segundos||3));sp.classList.remove('hide');
+ const fim=()=>{clearInterval(tm);sp.classList.add('hide')};
+ bt.textContent='Ir para o preço ('+s+')';
+ const tm=setInterval(()=>{s--;if(s<=0)fim();else bt.textContent='Ir para o preço ('+s+')'},1000);
+ bt.onclick=fim;
+}
 
 rotear();
 </script></body></html>
