@@ -1,270 +1,288 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Soja Referência | preço referência da soja</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#173d2b">
+<meta name="theme-color" content="#15261B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Soja Referência">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--g9:#0f2e20;--g8:#173d2b;--g7:#1c5638;--g6:#227a4b;--g5:#2f9e5f;--g4:#5cc28a;--g1:#e9f6ee;--ink:#14212b;--mut:#62717b;--line:#e3e9ed;--bg:#f2f5f3;--amber:#b7791f;
- font-family:Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-*{box-sizing:border-box}body{margin:0;padding:24px;background:radial-gradient(1200px 500px at 10% -10%,#dcefe3 0,transparent 60%),var(--bg)}
-.wrap{max-width:1120px;margin:auto}
-header{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--g9),var(--g7) 60%,var(--g6));color:#fff;padding:22px 26px;border-radius:20px;display:flex;align-items:center;gap:16px;box-shadow:0 12px 30px #0f2e2030}
-header:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffffff22,transparent 70%)}
-.logo{width:46px;height:46px;border-radius:14px;background:#ffffff1f;display:grid;place-items:center;font-size:24px;flex:none}
-h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px}header p{margin:3px 0 0;color:#cfe6d8;font-size:13px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:20px;align-items:start}
-.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 1px 2px #0000000a,0 8px 24px #14212b0d;border:1px solid #ffffffaa}
-.card+.card{margin-top:16px}
-.sec{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin:0 0 14px}
-.sec .n{width:24px;height:24px;border-radius:8px;background:var(--g1);color:var(--g7);display:grid;place-items:center;font-size:12px;font-weight:800}
-/* tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tab{position:relative;border:2px solid var(--line);border-radius:16px;padding:16px 16px 16px 58px;cursor:pointer;background:#fff;text-align:left;color:var(--ink);font:inherit;transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
-.tab:hover{transform:translateY(-2px);box-shadow:0 10px 22px #1c56381f;border-color:var(--g4)}
-.tab:active{transform:translateY(0) scale(.99)}
-.tab .ic{position:absolute;left:14px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:11px;background:var(--g1);display:grid;place-items:center;font-size:17px;transition:.2s}
-.tab b{display:block;font-size:16px;font-weight:700}.tab span{font-size:12.5px;color:var(--mut)}
-.tab.on{border-color:transparent;background:linear-gradient(135deg,var(--g7),var(--g5));color:#fff;box-shadow:0 12px 26px #1c563845}
-.tab.on span{color:#d9f2e3}.tab.on .ic{background:#ffffff26}
-.tab.on:after{content:"✓";position:absolute;right:14px;top:12px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--g7);display:grid;place-items:center;font-size:12px;font-weight:800}
-/* fields */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field{border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative;background:#fbfcfb;transition:border-color .2s,box-shadow .2s,background .2s}
-.field:hover{border-color:#cfdcd4;background:#fff}
-.field:focus-within{border-color:var(--g5);background:#fff;box-shadow:0 0 0 4px #2f9e5f1f}
-label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:8px;padding-right:104px}
-input,select{width:100%;padding:10px 12px;border:1px solid #d5dee3;border-radius:10px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff;outline:0;transition:border-color .2s}
-input:focus,select:focus{border-color:var(--g5)}
-input:disabled{background:#f2f4f5;color:#5b6870}
-input::placeholder{color:#9aa7ae;font-weight:500}
-select{cursor:pointer}
-/* info tooltip */
-.i{width:17px;height:17px;border-radius:50%;border:0;background:#e6ece9;color:var(--g7);font:700 11px/17px Georgia,serif;font-style:italic;cursor:help;padding:0;flex:none;transition:.15s}
-.i:hover,.field.tipOn .i{background:var(--g7);color:#fff}
-.field small{position:absolute;z-index:20;left:10px;right:10px;top:calc(100% - 6px);background:#14212b;color:#eef3f1;font-size:12px;line-height:1.45;padding:10px 12px;border-radius:10px;box-shadow:0 12px 28px #0003;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.18s;pointer-events:none}
-.field small:before{content:"";position:absolute;top:-5px;left:18px;width:10px;height:10px;background:#14212b;transform:rotate(45deg)}
-.field small:empty{display:none}
-.field:hover small,.field.tipOn small{opacity:1;visibility:visible;transform:none}
-/* badges */
-.badge{position:absolute;top:11px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.2px;padding:3px 9px 3px 8px;border-radius:20px;background:#eef1f3;color:#62717b;display:flex;align-items:center;gap:5px;text-transform:uppercase}
-.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
-.badge.ok{background:#dcf3e5;color:#1a7a45}.badge.ok:before{animation:pulse 1.8s infinite}
-.badge.err{background:#fde5e2;color:#b42318}.badge.man{background:#fff1d6;color:#9a5b00}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #1a7a4566}70%{box-shadow:0 0 0 6px #1a7a4500}100%{box-shadow:0 0 0 0 #1a7a4500}}
-/* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;border:0;border-radius:14px;padding:14px 18px;font-family:inherit;font-size:15px;font-weight:700;letter-spacing:.2px;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--g6),var(--g5) 55%,var(--g4));background-size:180% 100%;box-shadow:0 10px 22px #2f9e5f45,inset 0 1px 0 #ffffff40;transition:transform .15s,box-shadow .2s,background-position .4s}
-.btn:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 14px 28px #2f9e5f5c,inset 0 1px 0 #ffffff40}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn .ico{font-size:18px;line-height:1;transition:transform .4s}.btn:hover .ico{transform:rotate(180deg)}
-.btn .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid #ffffff66;border-top-color:#fff;display:none}
-.btn:disabled{cursor:wait;opacity:.9}.btn:disabled .spin{display:block;animation:rot .7s linear infinite}.btn:disabled .ico{display:none}
-@keyframes rot{to{transform:rotate(360deg)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
-.chip{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--g7);font-weight:600;text-decoration:none;transition:.15s}
-.chip:hover{background:var(--g7);color:#fff;border-color:var(--g7);transform:translateY(-1px)}
-/* status */
-.status{position:relative;margin-top:12px;font-size:12.5px;color:#33515f;background:#eef5f9;border:1px solid #dbe8f0;border-radius:12px;padding:9px 12px;cursor:default}
-.status ul{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);margin:0;padding:12px 14px 12px 28px;background:#14212b;color:#e8efeb;border-radius:12px;box-shadow:0 14px 30px #0004;opacity:0;visibility:hidden;transition:.18s;line-height:1.55}
-.status:hover ul{opacity:1;visibility:visible}
-.status .more{float:right;color:var(--g7);font-weight:700}
-.status .when{color:var(--mut)}
-/* results */
-aside{position:sticky;top:16px}
-.hero{background:linear-gradient(150deg,var(--g9),var(--g7) 70%,var(--g6));color:#fff;border-radius:18px;padding:20px;box-shadow:0 16px 34px #0f2e2040;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#5cc28a40,transparent 70%)}
-.hero span{display:block;font-size:12px;color:#bfe0cc;font-weight:600}
-.hero>strong{display:block;font-size:36px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px;font-variant-numeric:tabular-nums;transition:transform .25s}
-.hero>strong.bump{animation:bump .45s}
-@keyframes bump{40%{transform:scale(1.06)}}
-.ref{position:relative;z-index:1;font-size:12px;color:#cfe6d8}.ref b{color:#fff}.ref:empty{display:none}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;position:relative;z-index:1}
-.mini div{min-width:0;background:#ffffff14;border:1px solid #ffffff1f;border-radius:12px;padding:10px}
-.mini span{font-size:11px;color:#bfe0cc;font-weight:600}.mini strong{display:block;font-size:15px;font-weight:700;margin:3px 0 0;font-variant-numeric:tabular-nums}
-details{border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:12px}
-details summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;border-radius:14px;transition:background .15s}
-details summary::-webkit-details-marker{display:none}
-details summary:after{content:"›";font-size:18px;color:var(--mut);transition:transform .2s}
-details[open] summary:after{transform:rotate(90deg)}
-details summary:hover{background:#f5f8f6}
-.dbody{padding:0 14px 12px}
-.line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e6ebee;font-size:13px;font-variant-numeric:tabular-nums}
-.line span{color:var(--mut)}.line:last-child{border:0;font-weight:800}.line:last-child span{color:var(--ink)}
-.foot{font-size:12.5px;color:var(--mut);line-height:1.55}
+:root{--cond:"Barlow Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--bg:#E6EBE1;--ink:#15261B;--ink2:#4C5E52;--ink3:#7D8D82;--line:#D3DBCF;--field:#2F6B40;--field2:#245433;--gold:#D9A521;--paper:#FFFFFF;--terra:#B5462B;
+ --r:14px;font-family:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select{font:inherit;color:inherit}
+.num{font-family:var(--cond);font-variant-numeric:tabular-nums}
+.wrap{max-width:460px;margin:0 auto;padding:14px 16px 40px}
 .hide{display:none!important}
-/* telas do app */
-.screen{min-height:calc(100vh - 48px);display:flex;align-items:center;justify-content:center;padding:10px 0}
-.panel{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:26px 24px;box-shadow:0 18px 40px #0f2e2022}
-.panel .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.panel .brand img{width:52px;height:52px;border-radius:14px}
-.panel .brand b{display:block;font-size:19px;font-weight:800}.panel .brand span{font-size:12.5px;color:var(--mut)}
-.panel h2{font-size:18px;margin:0 0 6px}.panel p.lead{margin:0 0 16px;color:var(--mut);font-size:13.5px;line-height:1.5}
-.panel .field{margin-bottom:12px}.panel label{padding-right:0}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#41525c;line-height:1.45;margin:6px 0 16px;cursor:pointer}
-.check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--g6)}
-.err{color:#b42318;font-size:12.5px;font-weight:600;min-height:18px;margin:-4px 0 8px}
-.plan{border:2px solid var(--g4);border-radius:16px;padding:16px;background:linear-gradient(135deg,#f3fbf6,#fff);margin-bottom:14px}
-.plan b{font-size:16px}.plan .price{font-size:26px;font-weight:800;color:var(--g7);margin:4px 0}
-.plan ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#41525c;line-height:1.6}
-.note{font-size:12px;color:#7a5a00;background:#fff6df;border:1px solid #f3dfa7;border-radius:10px;padding:9px 11px;line-height:1.45;margin-bottom:14px}
-.btn.ghost{background:#fff;color:var(--g7);box-shadow:none;border:2px solid var(--line)}
-.btn.ghost:hover{border-color:var(--g5);background:#f5faf7}
-.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:.15s;font-family:inherit}
-.pill:hover{border-color:var(--g5);transform:translateY(-1px);box-shadow:0 6px 14px #1c563815}
-.pill small{all:unset;color:var(--mut);font-weight:500;font-size:12px}
-.pill.route{background:linear-gradient(135deg,#e9f6ee,#fff);border-color:#cfe8d9}
-.disc{font-size:11.5px;color:var(--mut);line-height:1.5;margin-top:16px;text-align:center}
-.porto-grp{font-weight:700}
-.sub{font-size:12px;font-weight:600;color:var(--mut);margin:16px 0 10px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;order:-1}}
-@media(max-width:620px){body{padding:10px}.grid,.tabs{grid-template-columns:1fr}.card{padding:16px}header{padding:18px}.hero>strong{font-size:32px}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- barra superior ---------- */
+.appbar{display:flex;align-items:center;gap:10px;padding:4px 0 12px}
+.appbar img{width:34px;height:34px;border-radius:9px}
+.appbar .name{font-weight:700;font-size:17px;letter-spacing:-.1px;flex:1}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;cursor:pointer;font-size:18px}
+.iconbtn:active{transform:scale(.94)}
+.route{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);cursor:pointer;text-align:left}
+.route .pin{width:30px;height:30px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.route b{display:block;font-size:16px;font-weight:700;line-height:1.15}
+.route small{display:block;font-size:13px;color:var(--ink2)}
+.route .chev{margin-left:auto;color:var(--ink3);font-size:20px}
+
+/* ---------- Hoje / Futuro ---------- */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#D6DDD1;border-radius:999px;padding:4px;margin:14px 0 10px}
+.seg button{border:0;background:transparent;border-radius:999px;min-height:44px;font-weight:700;font-size:16px;color:var(--ink2);cursor:pointer;transition:background .2s,color .2s}
+.seg button.on{background:var(--ink);color:#fff}
+.seg .ic,.seg span:not(.lbl){display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;min-width:68px;cursor:pointer;text-align:center}
+.chip b{display:block;font-family:var(--cond);font-size:19px;font-weight:600;line-height:1.1}
+.chip i{display:block;font-style:normal;font-size:11.5px;color:var(--ink3)}
+.chip.prem i{color:var(--field)}
+.chip.on{background:var(--field);border-color:var(--field);color:#fff}.chip.on i{color:#D8EBDC}
+.srOnly{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- ticket ---------- */
+.ticket{background:var(--paper);border-radius:18px;box-shadow:0 1px 0 #C9D2C4,0 14px 30px -18px #15261B55;position:relative}
+.tk-head{padding:18px 20px 16px}
+.tk-label{font-size:14px;font-weight:600;color:var(--ink2)}
+.price{display:flex;align-items:baseline;gap:6px;margin:4px 0 2px}
+.price .cur{font-family:var(--cond);font-size:30px;font-weight:600;color:var(--ink2)}
+.price .val{font-family:var(--cond);font-size:76px;font-weight:700;line-height:.95;letter-spacing:-1px}
+.price .unit{font-family:var(--cond);font-size:24px;font-weight:600;color:var(--ink2)}
+.price.msg .cur,.price.msg .unit{display:none}.price.msg{cursor:pointer}.price.msg .val{font-size:34px;font-family:Barlow,system-ui,sans-serif;letter-spacing:0;color:var(--terra)}
+.tk-sub{font-size:15px;color:var(--ink2)}
+.tk-sub b{color:var(--ink);font-weight:600}
+.deral{margin-top:10px;display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink2);background:#F3F6F1;border-radius:999px;padding:5px 11px}
+.deral:empty{display:none}
+.deral b{color:var(--ink)}
+.perf{height:14px;position:relative;margin:0 0}
+.perf:before{content:"";position:absolute;left:14px;right:14px;top:6px;border-top:2px dashed var(--line)}
+.perf:after{content:"";position:absolute;left:-9px;right:-9px;top:-2px;height:18px;background:radial-gradient(circle at 9px 9px,var(--bg) 8.5px,transparent 9px) left/18px 18px no-repeat,radial-gradient(circle at 9px 9px,var(--bg) 8.5px,transparent 9px) right/18px 18px no-repeat}
+.rows{padding:4px 8px 6px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 12px;border:0;background:transparent;border-radius:12px;cursor:pointer;text-align:left}
+.row:active{background:#F1F4EF}
+.row+.row{border-top:1px solid #EEF1EC}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--ink3);flex:none}
+.row .dot.ok{background:var(--field)}.row .dot.man{background:var(--gold)}.row .dot.err{background:var(--terra)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15.5px;font-weight:600}
+.row .t small{display:block;font-size:12.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{font-family:var(--cond);font-size:22px;font-weight:600;text-align:right;white-space:nowrap}
+.row .v span{font-size:14px;color:var(--ink3);font-weight:500;margin-left:3px}
+.row .chev{color:var(--ink3);font-size:18px}
+.tk-foot{display:flex;align-items:center;gap:10px;padding:12px 16px 16px;border-top:1px solid #EEF1EC}
+.tk-foot .upd{flex:1;font-size:13.5px;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;font-size:16px;background:var(--field);color:#fff;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--field2)}.btn:active{transform:scale(.97)}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--field);border:2px solid var(--line)}
+.btn .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid #ffffff66;border-top-color:#fff;display:none}
+.btn:disabled{opacity:.85;cursor:wait}.btn:disabled .spin{display:block;animation:rot .7s linear infinite}.btn:disabled .ico{display:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+.bump{animation:bump .35s ease-out}
+@keyframes bump{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;min-height:52px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;cursor:pointer}
+.disc{font-size:12.5px;color:var(--ink2);line-height:1.5;margin:16px 4px 0}
+
+/* ---------- gaveta de ajuste ---------- */
+.scrim{position:fixed;inset:0;background:#15261B66;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:460px;max-height:88vh;overflow:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);z-index:50}
+.sheet.on{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:20px;margin:0 0 4px}
+.sheet .hint{font-size:14px;color:var(--ink2);margin:0 0 14px;line-height:1.45}
+.grp{display:none}.grp.on{display:block}
+.field{position:relative;margin-bottom:14px}
+.field label{display:block;font-size:14px;font-weight:600;color:var(--ink2);margin-bottom:6px;padding-right:90px}
+.field input,.field select{width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-family:var(--cond);font-size:26px;font-weight:600;outline:0}
+.field select{font-family:Barlow,system-ui,sans-serif;font-size:17px;font-weight:600}
+.field input:focus,.field select:focus{border-color:var(--field)}
+.field input:disabled{background:#F3F6F1;color:var(--ink2)}
+.field small{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.field small:empty{display:none}
+.field .i{display:none}
+.badge{position:absolute;top:0;right:0;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#EEF1EC;color:var(--ink2)}
+.badge.ok{background:#E2F0E5;color:var(--field2)}.badge.man{background:#FBF0D2;color:#7A5A06}.badge.err{background:#F8E3DD;color:var(--terra)}
+details{border:1px solid var(--line);border-radius:12px;margin:4px 0 14px}
+details summary{cursor:pointer;padding:12px 14px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details .db{padding:0 14px 6px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #EEF1EC;font-size:15px}
+.line span{color:var(--ink2)}.line b{font-family:var(--cond);font-size:19px;font-weight:600}
+.line:last-child{border:0}.line:last-child span{color:var(--ink);font-weight:700}
+.status{font-size:14px;color:var(--ink2);line-height:1.5}
+.status ul{margin:8px 0 0;padding-left:18px}
+.status .more,.status .when{display:none}
+.src a{color:var(--field);font-weight:600}
+
+/* ---------- telas de entrada ---------- */
+.screen{min-height:calc(100vh - 40px);display:flex;flex-direction:column;justify-content:center;padding:8px 0}
+.panel{background:var(--paper);border-radius:22px;padding:24px 20px;box-shadow:0 14px 30px -18px #15261B55}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.brand img{width:52px;height:52px;border-radius:14px}
+.brand b{display:block;font-size:20px;font-weight:700}.brand span{font-size:14px;color:var(--ink2)}
+.panel h2{font-size:24px;margin:0 0 6px;font-weight:700;letter-spacing:-.2px}
+.lead{margin:0 0 18px;color:var(--ink2);font-size:15px;line-height:1.5}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink2);line-height:1.45;margin:4px 0 14px;cursor:pointer}
+.check input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--field)}
+.err{color:var(--terra);font-size:14px;font-weight:600;min-height:20px;margin:0 0 8px}
+.plan{border:2px solid var(--field);border-radius:16px;padding:16px;margin-bottom:14px}
+.plan b{font-size:16px}.plan .price2{font-family:var(--cond);font-size:34px;font-weight:700;color:var(--field)}
+.plan ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;color:var(--ink2);line-height:1.65}
+.note{font-size:14px;border-radius:12px;padding:11px 13px;line-height:1.45;margin-bottom:14px;background:#FBF0D2;color:#5E4706;border:1px solid #F0DDA0}
+.linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--field);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
 </style></head>
 <body><div class="wrap">
+
 <!-- 1. Entrada pelo CPF -->
 <section class="screen hide" id="scrLogin"><div class="panel">
- <div class="brand"><img src="icon-192.png" alt=""><div><b>Soja Referência</b><span>Preço referência da soja no interior, via porto</span></div></div>
- <h2>Entrar com seu CPF</h2>
- <p class="lead">Você entra uma única vez. Depois o aplicativo abre direto na consulta do preço referência.</p>
+ <div class="brand"><img src="icon-192.png" alt=""><div><b>Soja Referência</b><span>O preço da soja na sua cidade, pelo porto</span></div></div>
+ <h2>Entre com seu CPF</h2>
+ <p class="lead">É só uma vez. Depois o app abre direto no preço.</p>
  <div class="field"><label for="cpf">CPF</label><input id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14"></div>
- <label class="check"><input type="checkbox" id="aceite"><span>Entendo que os valores exibidos são <b>preços de referência</b>, estimados a partir de cotações públicas, e <b>não</b> constituem oferta de compra, recomendação ou garantia de preço.</span></label>
+ <label class="check"><input type="checkbox" id="aceite"><span>Entendo que os valores são <b>preços de referência</b>, calculados a partir de cotações públicas, e não são oferta de compra, recomendação ou garantia de preço.</span></label>
  <div class="err" id="loginErr"></div>
- <button class="btn" id="btnLogin" type="button">Continuar</button>
- <p class="disc">Seu CPF fica salvo apenas neste aparelho.</p>
+ <button class="btn wide" id="btnLogin" type="button">Entrar</button>
+ <p class="disc" style="text-align:center">Seu CPF fica salvo só neste aparelho.</p>
 </div></section>
 
-<!-- 2. Acesso / assinatura -->
+<!-- 2. Acesso -->
 <section class="screen hide" id="scrPlano"><div class="panel">
  <div class="brand"><img src="icon-192.png" alt=""><div><b>Soja Referência</b><span id="planoCpf">CPF</span></div></div>
- <h2 id="planoTitulo">Assinatura anual</h2>
- <div class="plan"><b>Plano anual</b><div class="price" id="planoPreco">Ativo</div>
-  <ul><li>Preço referência do contrato atual e futuro</li><li>Cotações CBOT, dólar e prêmio atualizados</li><li>Seu porto e sua cidade salvos</li><li>Acesso vinculado ao seu CPF por 12 meses</li></ul></div>
+ <h2 id="planoTitulo">Seu acesso</h2>
+ <div class="plan"><b>Plano anual</b><div class="price2" id="planoPreco">Ativo</div>
+  <ul><li>Preço do contrato de hoje e do futuro</li><li>CBOT, dólar e prêmio atualizados</li><li>Seu porto e sua cidade salvos</li></ul></div>
  <div class="note" id="planoNota"></div>
- <button class="btn" id="btnPlano" type="button">Continuar</button>
- <p class="disc"><a href="#" id="trocarCpf" style="color:var(--g7)">Usar outro CPF</a></p>
+ <button class="btn wide" id="btnPlano" type="button">Continuar</button>
+ <button class="linkbtn" id="trocarCpf" type="button">Usar outro CPF</button>
 </div></section>
 
-<!-- 3. Configuração: porto, estado e cidade -->
+<!-- 3. Praça -->
 <section class="screen hide" id="scrConfig"><div class="panel">
- <div class="brand"><img src="icon-192.png" alt=""><div><b>Sua praça</b><span>Fica salvo — altere quando precisar</span></div></div>
+ <div class="brand"><img src="icon-192.png" alt=""><div><b>Onde você vende</b><span>Fica salvo. Mude quando precisar.</span></div></div>
  <div class="field"><label for="cfgPorto">Porto de embarque</label><select id="cfgPorto"></select></div>
  <div class="field"><label for="cfgUf">Estado</label><select id="cfgUf"><option value="">Carregando estados…</option></select></div>
- <div class="field"><label for="cfgCidade">Cidade</label><input id="cfgCidade" list="listaCidades" placeholder="Escolha o estado primeiro" autocomplete="off" disabled><datalist id="listaCidades"></datalist></div>
+ <div class="field"><label for="cfgCidade">Cidade</label><input id="cfgCidade" list="listaCidades" placeholder="Escolha o estado primeiro" autocomplete="off" disabled style="font-family:Barlow,system-ui,sans-serif;font-size:18px"><datalist id="listaCidades"></datalist></div>
  <div class="err" id="cfgErr"></div>
- <button class="btn" id="btnCfg" type="button">Salvar e ver preço referência</button>
- <button class="btn ghost hide" id="btnCfgCancel" type="button" style="margin-top:10px">Cancelar</button>
+ <button class="btn wide" id="btnCfg" type="button">Salvar e ver o preço</button>
+ <button class="btn ghost wide hide" id="btnCfgCancel" type="button" style="margin-top:10px">Cancelar</button>
 </div></section>
 
+<!-- 4. App -->
 <div id="appMain" class="hide">
-<header><div class="logo">🌱</div><div><h1>Preço referência da soja</h1><p id="hdrSub">grão limpo e seco · paridade de exportação</p></div></header>
-<div class="topbar">
- <button class="pill route" id="pillRota" type="button">📍 <span id="rotaTxt">—</span> <small>· alterar</small></button>
- <button class="pill" id="pillConta" type="button">👤 <span id="contaTxt">—</span></button>
+ <div class="appbar"><img src="icon-192.png" alt=""><span class="name">Soja Referência</span>
+  <button class="iconbtn" id="pillConta" type="button" aria-label="Seu acesso">👤</button></div>
+ <span id="contaTxt" class="srOnly"></span><span id="hdrSub" class="srOnly"></span>
+ <button class="route" id="pillRota" type="button"><span class="pin">📍</span><span><b id="rotaTxt">—</b><small>Toque para mudar cidade ou porto</small></span><span class="chev">›</span></button>
+
+ <div class="seg" role="tablist">
+  <button id="tabAtual" class="on" type="button" onclick="setMode('atual')"><span class="lbl">Hoje</span></button>
+  <button id="tabFut" type="button" onclick="setMode('futuro')"><span class="lbl">Futuro</span></button>
+ </div>
+ <div id="futBox" class="hide">
+  <div class="chips" id="chips" aria-label="Mês de entrega"></div>
+  <select id="month" class="srOnly" aria-hidden="true" tabindex="-1"></select>
+ </div>
+
+ <section class="ticket" aria-live="polite">
+  <div class="tk-head">
+   <div class="tk-label" id="scLabel">Referência de Preço (limpo e seco) · contrato atual</div>
+   <div class="price" id="priceBox"><span class="cur">R$</span><span class="val" id="pVal">—</span><span class="unit">/sc</span></div>
+   <div class="tk-sub" id="pSub">—</div>
+   <div class="deral" id="deralRef"></div>
+  </div>
+  <div class="perf" aria-hidden="true"></div>
+  <div class="rows">
+   <button class="row" data-g="gCbot" type="button"><span class="dot" id="dCbot"></span><span class="t"><b>Bolsa de Chicago</b><small id="sCbot">CBOT</small></span><span class="v" id="vCbot">—</span><span class="chev">›</span></button>
+   <button class="row" data-g="gBasis" type="button"><span class="dot" id="dBasis"></span><span class="t"><b id="tBasis">Prêmio do porto</b><small id="sBasis">prêmio</small></span><span class="v" id="vBasis">—</span><span class="chev">›</span></button>
+   <button class="row" data-g="gFx" type="button"><span class="dot" id="dFx"></span><span class="t"><b id="tFx">Dólar</b><small id="sFx">câmbio</small></span><span class="v" id="vFx">—</span><span class="chev">›</span></button>
+   <button class="row" data-g="gFrete" type="button"><span class="dot man"></span><span class="t"><b id="tFrete">Frete até o porto</b><small>seu valor</small></span><span class="v" id="vFrete">—</span><span class="chev">›</span></button>
+   <button class="row" data-g="gFob" type="button"><span class="dot man"></span><span class="t"><b>Despesas no porto</b><small>FOBings</small></span><span class="v" id="vFob">—</span><span class="chev">›</span></button>
+   <button class="row" data-g="gOutros" type="button"><span class="dot man"></span><span class="t"><b>Outros descontos</b><small id="sOutros">despesas, descontos e Funrural</small></span><span class="v" id="vOutros">—</span><span class="chev">›</span></button>
+  </div>
+  <div class="tk-foot"><span class="upd" id="pUpd">Buscando cotações…</span>
+   <button class="btn" id="btnFetch" type="button" onclick="fetchAll()"><span class="spin"></span><span class="ico">↻</span><span id="btnTxt">Atualizar</span></button></div>
+ </section>
+
+ <button class="more" type="button" data-g="gDet">Como o preço foi calculado <span>›</span></button>
+ <p class="disc">Os valores são <b>preços de referência</b>, calculados com cotações públicas (CBOT, B3, câmbio e prêmio) e os custos que você informa. Não são oferta, recomendação ou garantia de preço. Confirme com o comprador antes de negociar.</p>
 </div>
 
-<div class="layout">
-<main>
-<section class="card">
- <div class="sec"><span class="n">1</span>Tipo de contrato</div>
- <div class="tabs">
-  <button class="tab on" id="tabAtual" onclick="setMode('atual')"><span class="ic">📍</span><b>Contrato atual</b><span>Preço de hoje</span></button>
-  <button class="tab" id="tabFut" onclick="setMode('futuro')"><span class="ic">📅</span><b>Contrato futuro</b><span>Entrega em mês futuro</span></button>
- </div>
- <div id="futBox" class="hide" style="margin-top:14px">
-  <div class="grid">
-   <div class="field"><label for="month">Mês de entrega / embarque</label><select id="month"></select>
-    <small>O vencimento CBOT é escolhido automaticamente conforme o mês (pode trocar ao lado). Meses com "prêmio online" têm prêmio publicado.</small></div>
-   <div class="field"><label for="contract">Vencimento CBOT usado</label><select id="contract"></select>
-    <small id="contractHint"></small></div>
-  </div>
- </div>
-</section>
+<!-- gaveta de ajustes -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+ <div class="grab"></div>
+ <h3 id="shTitle">Ajustar</h3>
+ <p class="hint" id="shHint"></p>
 
-<section class="card">
- <div class="sec"><span class="n" id="secQuotes">2</span>Cotações de referência</div>
- <div class="grid">
-  <div class="field"><span class="badge" id="bCbot">—</span><label for="cbot">CBOT (¢ US$/bu)</label><input id="cbot" type="number" step="0.25" value="1100"><small id="cbotInfo">Fonte: TradingView (CBOT, pode ter atraso)</small></div>
-  <div class="field"><span class="badge" id="bFx">—</span><label for="fx" id="fxLabel"><span id="fxLabelTxt">Dólar à vista (R$/US$)</span></label><input id="fx" type="number" step="0.0001" value="5.40"><small id="fxInfo">Fonte: AwesomeAPI (comercial)</small></div>
-  <div class="field"><span class="badge" id="bBasis">—</span><label for="basis" id="basisLabel">Prêmio do porto (¢ US$/bu)</label><input id="basis" type="number" step="1" value="" placeholder="digite o prêmio"><small id="basisInfo">Fonte: FAEP/CMA (atualizado 2x por dia útil).</small></div>
-  <div class="field hide"><label for="quoteDate">Data/hora da consulta</label><input id="quoteDate" type="text"></div>
+ <div class="grp" id="gCbot">
+  <div class="field"><span class="badge" id="bCbot">—</span><label for="cbot">Cotação (centavos de US$ por bushel)</label><input id="cbot" type="number" inputmode="decimal" step="0.25" value="1100"><small id="cbotInfo">Fonte: TradingView</small></div>
+  <div class="field hide" id="fContract"><label for="contract">Vencimento usado</label><select id="contract"></select><small id="contractHint"></small></div>
  </div>
 
- <div id="fwdBox" class="hide">
-  <div class="sub">Dólar futuro</div>
-  <div class="grid">
-   <div class="field"><label for="dolC">Vencimento (B3 · DOL)</label><select id="dolC"></select><small id="dolHint">Padrão: contrato que vence logo após o mês de entrega (cobre o pagamento dentro do mês).</small></div>
-   <div class="field"><label for="fxSrc">Fonte do dólar</label><select id="fxSrc"><option value="b3">B3 · DOL (mercado)</option><option value="est">Estimativa pelos juros</option></select><small id="b3Info">—</small></div>
-  </div>
-  <details>
-   <summary>Estimativa pelos juros (conferência) <b id="estOut" style="margin-left:auto;margin-right:10px;color:var(--g7)">—</b></summary>
-   <div class="dbody"><div class="grid">
-    <div class="field"><span class="badge" id="bSpot">—</span><label for="spot">Dólar à vista</label><input id="spot" type="number" step="0.0001" value="5.40"></div>
-    <div class="field"><span class="badge" id="bDi">—</span><label for="di">Juro Brasil (% a.a.)</label><input id="di" type="number" step="0.01" value="15"><small>Fonte: Banco Central (Selic meta, aproximação do DI)</small></div>
-    <div class="field"><span class="badge" id="bUs">—</span><label for="us">Juro EUA (% a.a.)</label><input id="us" type="number" step="0.01" value="4"><small>Fonte: NY Fed (SOFR)</small></div>
-    <div class="field"><label>Dias até o vencimento</label><input id="days" disabled><small>Dólar futuro = à vista × (1+juro BR)^(dias úteis/252) ÷ (1+juro EUA × dias corridos/360). Usada automaticamente se a B3 não responder.</small></div>
-   </div></div>
-  </details>
+ <div class="grp" id="gBasis">
+  <div class="field"><span class="badge" id="bBasis">—</span><label for="basis" id="basisLabel">Prêmio do porto (¢ US$/bu)</label><input id="basis" type="number" inputmode="decimal" step="1" value="" placeholder="digite o prêmio"><small id="basisInfo"></small></div>
  </div>
-</section>
 
-<section class="card">
- <div class="sec"><span class="n">3</span>Custos logísticos e ajustes</div>
- <div class="grid">
-  <div class="field"><span class="badge man">manual</span><label for="frete" id="freteLabel">Frete até o porto (R$/t)</label><input id="frete" type="number" min="0" step="0.01" value="" placeholder="informe o frete"><small id="freteInfo">Frete Londrina–Paranaguá. Editável — o valor digitado fica salvo neste navegador.</small></div>
-  <div class="field"><span class="badge man">manual</span><label for="fob" id="fobLabel">FOBings / porto (US$/t)</label><input id="fob" type="number" min="0" step="0.01" value="12"><small>Despesas portuárias. Editável — o valor digitado fica salvo neste navegador.</small></div>
-  <div class="field"><span class="badge man">manual</span><label for="port">Despesas adicionais (R$/t)</label><input id="port" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><span class="badge man">manual</span><label for="other">Outros descontos (R$/t)</label><input id="other" type="number" step="0.01" value="0"></div>
-  <div class="field"><span class="badge man">manual</span><label for="funrural">Funrural (%)</label><input id="funrural" type="number" step="0.01" value="0"></div>
+ <div class="grp" id="gFx">
+  <div class="field"><span class="badge" id="bFx">—</span><label for="fx" id="fxLabel"><span id="fxLabelTxt">Dólar à vista (R$/US$)</span></label><input id="fx" type="number" inputmode="decimal" step="0.0001" value="5.40"><small id="fxInfo">Fonte: AwesomeAPI</small></div>
+  <div id="fwdBox" class="hide">
+   <div class="field"><label for="dolC">Vencimento do dólar futuro (B3)</label><select id="dolC"></select><small id="b3Info"></small></div>
+   <div class="field"><label for="fxSrc">Fonte do dólar</label><select id="fxSrc"><option value="b3">B3 · dólar futuro de mercado</option><option value="est">Estimativa pelos juros</option></select></div>
+   <details><summary>Estimativa pelos juros <b id="estOut" class="num">—</b></summary><div class="db">
+    <div class="field"><span class="badge" id="bSpot">—</span><label for="spot">Dólar à vista</label><input id="spot" type="number" inputmode="decimal" step="0.0001" value="5.40"></div>
+    <div class="field"><span class="badge" id="bDi">—</span><label for="di">Juro Brasil (% ao ano)</label><input id="di" type="number" inputmode="decimal" step="0.01" value="15"><small>Selic meta (Banco Central)</small></div>
+    <div class="field"><span class="badge" id="bUs">—</span><label for="us">Juro EUA (% ao ano)</label><input id="us" type="number" inputmode="decimal" step="0.01" value="4"><small>SOFR (Fed de Nova York)</small></div>
+    <div class="field"><label for="days">Dias até a entrega</label><input id="days" disabled style="font-family:Barlow,system-ui,sans-serif;font-size:17px"></div>
+   </div></details>
+  </div>
  </div>
-</section>
-</main>
 
-<aside>
- <div class="hero">
-  <span id="scLabel">Referência de Preço (limpo e seco) · contrato atual</span>
-  <strong id="sc">R$ 0,00/sc</strong>
-  <div class="ref" id="deralRef"></div>
-  <div class="mini"><div><span>Referência por tonelada</span><strong id="ton">R$ 0,00/t</strong></div><div><span>Paridade referência (após FOBings)</span><strong id="usd">US$ 0,00/t</strong></div></div>
+ <div class="grp" id="gFrete">
+  <div class="field"><span class="badge man">seu valor</span><label for="frete" id="freteLabel">Frete até o porto (R$/t)</label><input id="frete" type="number" inputmode="decimal" min="0" step="0.01" value="" placeholder="informe o frete"><small id="freteInfo"></small></div>
  </div>
- <div style="margin-top:14px"><button class="btn" id="btnFetch" onclick="fetchAll()"><span class="spin"></span><span class="ico">⟳</span><span id="btnTxt">Atualizar cotações</span></button></div>
- <div id="status" class="status">Escolha a tela e clique em <b>Atualizar cotações</b>.</div>
- <details>
-  <summary>Memória de cálculo</summary>
-  <div class="dbody">
-   <div class="line"><span>CBOT + prêmio (US$/bu)</span><b id="bu">—</b></div>
-   <div class="line"><span>Paridade bruta (US$/t)</span><b id="gross">—</b></div>
-   <div class="line"><span>− FOBings</span><b id="fobOut">—</b></div>
-   <div class="line"><span>Conversão pelo dólar</span><b id="brlGross">—</b></div>
-   <div class="line"><span>− Frete</span><b id="freteOut">—</b></div>
-   <div class="line"><span>− Despesas adicionais</span><b id="portOut">—</b></div>
-   <div class="line"><span>− Outros descontos</span><b id="otherOut">—</b></div>
-   <div class="line"><span>− Funrural</span><b id="taxOut">—</b></div>
-   <div class="line"><span>Referência de Preço (R$/t)</span><b id="netTon">—</b></div>
-  </div>
- </details>
- <details>
-  <summary>Fontes e como funciona</summary>
-  <div class="dbody foot">
-   <p style="margin:0 0 10px">CBOT e dólar futuro B3 via TradingView, dólar à vista (AwesomeAPI), Selic (Banco Central), SOFR (NY Fed) prêmio de Paranaguá, frete e balcão Londrina (FAEP/CMA e Deral; reserva: Notícias Agrícolas). Valores são referência — confirme antes de fechar negócio.</p>
-   <div class="chips">
-    <a class="chip" href="https://www.sistemafaep.org.br/cotacoes/" target="_blank" rel="noopener">FAEP/CMA ↗</a>
-    <a class="chip" href="https://www.noticiasagricolas.com.br/cotacoes/soja/premio-soja-paranagua-pr" target="_blank" rel="noopener">Notícias Agrícolas ↗</a>
-    <a class="chip" href="https://br.investing.com/commodities/us-soybeans-contracts" target="_blank" rel="noopener">CBOT Investing ↗</a>
-   </div>
-  </div>
- </details>
-</aside>
-</div>
-<p class="disc">Valores exibidos são <b>preços de referência</b>, estimados a partir de cotações públicas (CBOT, B3, câmbio, prêmio e custos informados). Não constituem oferta, recomendação ou garantia de preço — confirme com o comprador antes de negociar.</p>
+
+ <div class="grp" id="gFob">
+  <div class="field"><span class="badge man">seu valor</span><label for="fob" id="fobLabel">Despesas no porto · FOBings (US$/t)</label><input id="fob" type="number" inputmode="decimal" min="0" step="0.01" value="12"><small>Fica salvo para este porto.</small></div>
+ </div>
+
+ <div class="grp" id="gOutros">
+  <div class="field"><label for="port">Despesas adicionais (R$/t)</label><input id="port" type="number" inputmode="decimal" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="other">Outros descontos (R$/t)</label><input id="other" type="number" inputmode="decimal" step="0.01" value="0"></div>
+  <div class="field"><label for="funrural">Funrural (%)</label><input id="funrural" type="number" inputmode="decimal" step="0.01" value="0"></div>
+ </div>
+
+ <div class="grp" id="gDet">
+  <div class="line"><span>CBOT + prêmio</span><b id="bu">—</b></div>
+  <div class="line"><span>Paridade bruta</span><b id="gross">—</b></div>
+  <div class="line"><span>− Despesas no porto</span><b id="fobOut">—</b></div>
+  <div class="line"><span>Paridade após porto</span><b id="usd">—</b></div>
+  <div class="line"><span>Convertido em reais</span><b id="brlGross">—</b></div>
+  <div class="line"><span>− Frete</span><b id="freteOut">—</b></div>
+  <div class="line"><span>− Despesas adicionais</span><b id="portOut">—</b></div>
+  <div class="line"><span>− Outros descontos</span><b id="otherOut">—</b></div>
+  <div class="line"><span>− Funrural</span><b id="taxOut">—</b></div>
+  <div class="line"><span>Referência de Preço por tonelada</span><b id="netTon">—</b></div>
+  <div class="line"><span>Referência de Preço por saca</span><b id="sc">—</b></div>
+  <div class="line hide"><span>tonelada</span><b id="ton">—</b></div>
+  <div class="status" id="status" style="margin-top:12px"></div>
+  <p class="status src">Fontes: CBOT e dólar futuro B3 (TradingView), dólar à vista (AwesomeAPI), Selic (Banco Central), SOFR (Fed de Nova York), prêmio de Paranaguá, frete e balcão (<a href="https://www.sistemafaep.org.br/cotacoes/" target="_blank" rel="noopener">FAEP/CMA e Deral</a>).</p>
+  <input id="quoteDate" type="hidden">
+ </div>
+
+ <button class="btn wide" id="shDone" type="button" style="margin-top:4px">Pronto</button>
 </div>
 </div>
 <script>
@@ -450,7 +468,7 @@ async function fetchAll(){
    if(name==='Dólar futuro B3')$('b3Info').textContent='B3 indisponível agora — usando a estimativa pelos juros.';}});
  $('quoteDate').value=new Date().toLocaleString('pt-BR');
  $('status').innerHTML=(fails?'⚠️ <b>'+fails+' falha(s) na busca</b>':'✅ <b>Cotações atualizadas</b>')+' <span class="when">· '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</span><span class="more">detalhes ⓘ</span><ul><li>'+lines.join('</li><li>')+'</li></ul>';
- btn.disabled=false;$('btnTxt').textContent='Atualizar cotações';
+ btn.disabled=false;$('btnTxt').textContent='Atualizar';
  applyFx();
 }
 function calc(){
@@ -467,7 +485,7 @@ $('month').addEventListener('change',()=>{autoContracts();setTitle();fetchAll()}
 $('contract').addEventListener('change',fetchAll);
 $('dolC').addEventListener('change',fetchAll);
 $('fxSrc').addEventListener('change',()=>{fxManual=false;applyFx()});
-$('fx').addEventListener('input',()=>{fxManual=true;badge('bFx','man','editado');$('fxInfo').textContent='Valor digitado por você — clique em Buscar cotações online para voltar ao valor de mercado.'});
+$('fx').addEventListener('input',()=>{fxManual=true;badge('bFx','man','editado');$('fxInfo').textContent='Valor digitado por você — toque em Atualizar para voltar ao valor de mercado.'});
 $('basis').addEventListener('input',()=>{store.set(bkey(),$('basis').value);badge('bBasis','man','editado')});
 $('frete').addEventListener('input',()=>store.set('frete_'+rotaKey(),$('frete').value));
 $('fob').addEventListener('input',()=>store.set('fob_'+porto().id,$('fob').value));
@@ -591,5 +609,76 @@ function abrirApp(){
  if(!appIniciado){appIniciado=true;buildMonths();calc();}
  fetchAll();
 }
+// ================= UI: ticket, meses e gaveta =================
+const SHEETS={gCbot:['Bolsa de Chicago','Cotação da soja na CBOT, em centavos de dólar por bushel. Vem online; você pode digitar outro valor.'],
+ gBasis:['Prêmio do porto','Diferença entre o preço no porto e Chicago, em centavos de dólar por bushel.'],
+ gFx:['Dólar','Câmbio usado para converter o preço em reais.'],
+ gFrete:['Frete até o porto','Seu custo de frete da cidade até o porto, em R$ por tonelada. Fica salvo para esta rota.'],
+ gFob:['Despesas no porto','Custos de embarque (FOBings), em US$ por tonelada. Fica salvo para este porto.'],
+ gOutros:['Outros descontos','Despesas e descontos em R$ por tonelada, e o Funrural em %.'],
+ gDet:['Como o preço foi calculado','Passo a passo da referência, do porto até a sua cidade.']};
+let shOpen=null;
+$('priceBox').addEventListener('click',()=>{if(!$('priceBox').classList.contains('msg'))return;abrirSheet($('basis').value===''?'gBasis':'gFrete')});
+$('pSub').addEventListener('click',()=>$('priceBox').click());
+function abrirSheet(g){
+ shOpen=g;document.querySelectorAll('.grp').forEach(x=>x.classList.toggle('on',x.id===g));
+ $('shTitle').textContent=g==='gBasis'?'Prêmio '+porto().nome:g==='gFrete'?'Frete até '+porto().nome:SHEETS[g][0];
+ $('shHint').textContent=SHEETS[g][1];
+ $('fContract').classList.toggle('hide',mode!=='futuro');
+ $('sheet').scrollTop=0;$('sheet').classList.add('on');$('scrim').classList.add('on');
+ if(g==='gFrete'&&$('frete').value==='')setTimeout(()=>$('frete').focus(),280);
+ if(g==='gBasis'&&$('basis').value==='')setTimeout(()=>$('basis').focus(),280);
+}
+function fecharSheet(){shOpen=null;$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(document.activeElement)document.activeElement.blur();renderTicket()}
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>abrirSheet(b.dataset.g)));
+$('scrim').addEventListener('click',fecharSheet);$('shDone').addEventListener('click',fecharSheet);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shOpen)fecharSheet()});
+const dotOf=id=>{const c=$(id).className;return 'dot'+(/\bok\b/.test(c)?' ok':/\bman\b/.test(c)?' man':/\berr\b/.test(c)?' err':'')};
+const num2=(v,d)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+let lastP='';
+function renderTicket(){
+ if(!cfg)return;
+ const s=$('sc').textContent,pb=$('priceBox'),pv=$('pVal');
+ if(s.startsWith('R$')){pb.classList.remove('msg');pv.textContent=s.replace(/^R\$\s*/,'').replace('/sc','');
+  const ut=Number($('usd').textContent.replace(/[^\d.-]/g,''));$('pSub').innerHTML='<b>'+$('ton').textContent.replace('/t','')+'</b> por tonelada · US$ '+num2(ut,2)+'/t no porto';}
+ else{pb.classList.add('msg');pv.textContent=s==='—'?'—':s;
+  $('pSub').textContent=/frete/.test(s)?'Toque aqui ou na linha do frete para informar o seu.':/prêmio/.test(s)?'Toque aqui ou na linha do prêmio para informar o negociado.':'';}
+ if(pv.textContent!==lastP){lastP=pv.textContent;pv.classList.remove('bump');void pv.offsetWidth;pv.classList.add('bump')}
+ const pt=porto();
+ $('vCbot').innerHTML=num2(n('cbot'),2)+'<span>¢/bu</span>';$('dCbot').className=dotOf('bCbot');
+ $('sCbot').textContent=(mode==='futuro'&&$('contract').selectedOptions[0]?$('contract').selectedOptions[0].textContent:'1º vencimento')+' · '+$('bCbot').textContent;
+ $('tBasis').textContent='Prêmio '+pt.nome;$('dBasis').className=dotOf('bBasis');
+ $('vBasis').innerHTML=$('basis').value===''?'<b style="color:var(--terra);font-size:17px">informar</b>':pfmt(n('basis'))+'<span>¢/bu</span>';
+ $('sBasis').textContent=$('bBasis').textContent==='—'?'prêmio':$('bBasis').textContent;
+ $('tFx').textContent=mode==='futuro'?'Dólar futuro':'Dólar hoje';$('dFx').className=dotOf('bFx');
+ $('vFx').innerHTML='<span style="margin:0 3px 0 0">R$</span>'+num2(n('fx'),4);$('sFx').textContent=$('bFx').textContent;
+ $('tFrete').textContent='Frete até '+pt.nome;
+ $('vFrete').innerHTML=$('frete').value===''?'<b style="color:var(--terra);font-size:17px">informar</b>':num2(n('frete'),2)+'<span>R$/t</span>';
+ $('vFob').innerHTML=num2(n('fob'),2)+'<span>US$/t</span>';
+ const o=n('port')+n('other'),f=n('funrural');
+ $('vOutros').innerHTML=(o||f)?(o?num2(o,2)+'<span>R$/t</span>':'')+(f?' <span>+'+num2(f,2)+'%</span>':''):'nenhum';
+ const bt=$('btnFetch');
+ if(bt.disabled)$('pUpd').textContent='Buscando cotações…';
+ else{const st=$('status').textContent,fl=st.match(/(\d+) falha/),q=$('quoteDate').value;
+  $('pUpd').textContent=q?'Atualizado às '+q.slice(-8,-3)+(fl?' · '+fl[1]+' fonte sem resposta':''):'—';}
+}
+function renderChips(){
+ const box=$('chips'),sel=$('month');if(!box)return;box.innerHTML='';
+ [...sel.options].forEach(op=>{const [y,m]=op.value.split('-').map(Number);const tem=premio&&premio.meses&&premio.meses[pkey(y,m)]!==undefined;
+  const c=document.createElement('button');c.type='button';c.className='chip'+(tem?' prem':'')+(op.value===sel.value?' on':'');
+  c.innerHTML='<b>'+MESES[m].slice(0,3)+'</b><i>'+y+(tem?' · prêmio':'')+'</i>';
+  c.setAttribute('aria-pressed',op.value===sel.value);
+  c.addEventListener('click',()=>{if(sel.value===op.value)return;sel.value=op.value;sel.dispatchEvent(new Event('change'));renderChips()});
+  box.appendChild(c)});
+ const on=box.querySelector('.on');if(on)box.scrollLeft=Math.max(0,on.offsetLeft-box.clientWidth/2+on.offsetWidth/2);
+}
+{let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;renderTicket()},16)};
+ const mo=new MutationObserver(later);
+ ['sc','ton','usd','status','bCbot','bBasis','bFx'].forEach(id=>mo.observe($(id),{childList:true,characterData:true,subtree:true,attributes:true}));
+ mo.observe($('btnFetch'),{attributes:true,attributeFilter:['disabled']});
+ document.addEventListener('input',later);document.addEventListener('change',later);
+ new MutationObserver(renderChips).observe($('month'),{childList:true,characterData:true,subtree:true});
+ $('tabAtual').addEventListener('click',later);$('tabFut').addEventListener('click',()=>setTimeout(renderChips,0));}
+
 rotear();
 </script></body></html>
