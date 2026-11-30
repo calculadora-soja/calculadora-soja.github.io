@@ -1,7 +1,7 @@
 name: Gerar icones
 on:
   push:
-    paths: ['icon.svg']
+    paths: ['icon.svg', 'icon-maskable.svg']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +13,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
       - run: |
           for s in 180 192 512; do rsvg-convert -w $s -h $s icon.svg -o icon-$s.png; done
+          rsvg-convert -w 512 -h 512 icon-maskable.svg -o icon-maskable-512.png
           ls -la icon-*.png
       - run: |
           git config user.name "icon-bot"
