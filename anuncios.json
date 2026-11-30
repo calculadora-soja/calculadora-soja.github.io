@@ -1,0 +1,7 @@
+{
+  "_como_usar": "entrada = tela de patrocínio ao abrir o app (imagem em pé, 1080x1350). rodape = faixa fixa embaixo (imagem 1280x200). Campos: nome, imagem (link da imagem ou arquivo no repositório), link (site/WhatsApp do anunciante), ufs (ex. [\"PR\"]; vazio = Brasil todo), de/ate (AAAA-MM-DD), segundos (só entrada, 1 a 5), ativo (true/false). Sem anúncio ativo: a entrada não aparece e o rodapé mostra vaga_texto.",
+  "vaga_texto": "Anuncie aqui para produtores da sua região",
+  "vaga_link": "",
+  "entrada": [],
+  "rodape": []
+}
