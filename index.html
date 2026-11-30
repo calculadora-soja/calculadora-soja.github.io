@@ -171,7 +171,7 @@ details .db{padding:0 14px 6px}
  <div class="termo" id="termoTxt"><b>Termo de ciência</b>
   <p>Os valores mostrados neste aplicativo são <b>preços de referência</b>, calculados automaticamente a partir de cotações públicas (Bolsa de Chicago, B3, câmbio e prêmio de porto) e dos custos informados por você. Podem ter atrasos, falhas ou diferenças em relação ao mercado.</p>
   <p>Não são oferta de compra, recomendação de venda nem garantia de preço. <b>O Soja Referência não se responsabiliza pelos valores exibidos em tela nem por decisões tomadas com base neles.</b> Confirme sempre o preço com o comprador antes de negociar.</p>
-  <p>Seu CPF e telefone identificam seu acesso e ficam registrados junto com a data deste aceite.</p></div>
+  <p>Seu CPF e telefone identificam seu acesso e ficam registrados, junto com a data deste aceite, a praça escolhida e o número de acessos ao app. Esses dados são de uso interno; para parceiros e anunciantes só informamos números de uso, com CPF e telefone mascarados.</p></div>
  <label class="check"><input type="checkbox" id="aceite"><span>Li e aceito o termo de ciência.</span></label>
  <div class="err" id="loginErr"></div>
  <button class="btn wide" id="btnLogin" type="button">Aceitar e entrar</button>
@@ -337,8 +337,11 @@ const PORTOS=[
  {id:'itacoatiara',nome:'Itacoatiara',uf:'AM',reg:'Norte e Nordeste (Arco Norte)'}];
 const PORTO_ONLINE='paranagua'; // único porto com prêmio publicado gratuitamente (FAEP/CMA)
 const ACESSO_DIAS=365; // reservado para o plano anual (cobrança futura)
-const TERMO_VERSAO='v1-2026-11-30'; // mude a versão quando o texto do termo mudar: todos aceitam de novo
+const TERMO_VERSAO='v2-2026-11-30'; // mude a versão quando o texto do termo mudar: todos aceitam de novo
 const PLANO_ATUAL='gratuito';
+// Relatório de acessos (planilha Google via Apps Script). Vazio = não envia.
+const RELATORIO_URL='https://script.google.com/macros/s/AKfycby9MW5yuKG0NJDN1Ny5wxzF6FMVXvg-ifZ2S_9ncR2506TOXd73ytZjnHEGb2Pt0tfz/exec';
+const RELATORIO_CHAVE='soja-ref-2026';
 let cfg=null, acesso=null;
 const jget=k=>{try{return JSON.parse(store.get(k)||'null')}catch(e){return null}};
 const jset=(k,v)=>store.set(k,JSON.stringify(v));
@@ -567,7 +570,7 @@ $('btnLogin').addEventListener('click',()=>{
  jset('aceites',log);
  acesso={cpf:c,telefone:t,plano:PLANO_ATUAL,status:'ativo',criadoEm:(ant&&ant.cpf===c&&ant.criadoEm)||agora,termo:TERMO_VERSAO,aceitoEm:agora};
  jset('acesso',acesso);
- if(window.registrarAceiteServidor)window.registrarAceiteServidor(log[log.length-1]); // ponto de ligação com o servidor (próxima etapa)
+ enviarEvento({evento:'aceite',cpf:c,telefone:t,termo:TERMO_VERSAO,quando:agora,aparelho:(navigator.userAgent||'').slice(0,160)});
  rotear();
 });
 // 2. Acesso
@@ -630,6 +633,7 @@ $('btnCfg').addEventListener('click',()=>{
  if(!uf){$('cfgErr').textContent='Escolha o estado.';return}
  if(!c){$('cfgErr').textContent='Escolha uma cidade da lista do estado selecionado.';return}
  cfg={porto:$('cfgPorto').value,uf,cidadeId:c.id,cidade:c.nome,salvoEm:new Date().toISOString()};jset('cfg',cfg);
+ if(acesso)enviarEvento({evento:'praca',cpf:acesso.cpf,telefone:acesso.telefone,cidade:cfg.cidade,uf:cfg.uf,porto:porto().nome});
  // migra o frete e o prêmio antigos (versão anterior: Londrina → Paranaguá)
  if(norm(c.nome)==='londrina'&&cfg.porto==='paranagua'&&store.get('frete_'+rotaKey())===null&&store.get('frete')!==null)store.set('frete_'+rotaKey(),store.get('frete'));
  if(cfg.porto==='paranagua')['atual','futuro'].forEach(m=>{if(store.get('basis_paranagua_'+m)===null&&store.get('basis_'+m)!==null)store.set('basis_paranagua_'+m,store.get('basis_'+m))});
@@ -654,6 +658,7 @@ function aplicarPraca(){
 }
 function abrirApp(){
  show('appMain');aplicarPraca();mostrarEntrada();mostrarRodape();
+ if(!appIniciado)enviarEvento({evento:'abertura',cpf:acesso.cpf,telefone:acesso.telefone,cidade:cfg.cidade,uf:cfg.uf,porto:porto().nome});
  if(!appIniciado){appIniciado=true;buildMonths();calc();}
  fetchAll();
 }
@@ -728,7 +733,24 @@ function renderChips(){
  new MutationObserver(renderChips).observe($('month'),{childList:true,characterData:true,subtree:true});
  $('tabAtual').addEventListener('click',later);$('tabFut').addEventListener('click',()=>setTimeout(renderChips,0));}
 
-// ================= ANÚNCIOS (anuncios.json) =================
+// ================= RELATÓRIO DE ACESSOS =================
+// Eventos vão para uma fila no aparelho e são enviados à planilha; sem internet, saem no próximo acesso.
+function enviarEvento(ev){
+ ev.quando=ev.quando||new Date().toISOString();
+ const fila=jget('fila_rel')||[];fila.push(ev);jset('fila_rel',fila.slice(-200));
+ enviarFila();
+}
+let enviando=false;
+async function enviarFila(){
+ if(!RELATORIO_URL||enviando)return;
+ const fila=jget('fila_rel')||[];if(!fila.length)return;
+ enviando=true;
+ try{await fetch(RELATORIO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({chave:RELATORIO_CHAVE,eventos:fila})});
+  const resto=(jget('fila_rel')||[]).slice(fila.length);jset('fila_rel',resto);
+ }catch(e){}finally{enviando=false}
+}
+window.addEventListener('online',enviarFila);
+
 let ADS=null,splashFeito=false;
 async function carregarAnuncios(){
  if(ADS)return ADS;
