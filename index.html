@@ -45,6 +45,12 @@ button,input,select{font:inherit;color:inherit}
 .seg .ic,.seg span:not(.lbl){display:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}
+.chipwrap{position:relative}
+.chipnav{display:none;position:absolute;top:2px;bottom:10px;width:40px;border:0;z-index:2;cursor:pointer;font-size:26px;font-weight:700;color:var(--ink);padding:0}
+.chipnav.prev{left:0;background:linear-gradient(90deg,var(--bg) 55%,transparent);text-align:left}
+.chipnav.next{right:0;background:linear-gradient(270deg,var(--bg) 55%,transparent);text-align:right}
+.chipnav:hover{color:var(--field)}
+@media (hover:hover) and (pointer:fine){.chipnav.on{display:block}.chips{cursor:grab}.chips.drag{cursor:grabbing;scroll-snap-type:none}}
 .chip{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;min-width:68px;cursor:pointer;text-align:center}
 .chip b{display:block;font-family:var(--cond);font-size:19px;font-weight:600;line-height:1.1}
 .chip i{display:block;font-style:normal;font-size:11.5px;color:var(--ink3)}
@@ -212,7 +218,7 @@ details .db{padding:0 14px 6px}
   <button id="tabFut" type="button" onclick="setMode('futuro')"><span class="lbl">Futuro</span></button>
  </div>
  <div id="futBox" class="hide">
-  <div class="chips" id="chips" aria-label="Mês de entrega"></div>
+  <div class="chipwrap"><button class="chipnav prev" id="chPrev" type="button" aria-label="Meses anteriores">‹</button><div class="chips" id="chips" aria-label="Mês de entrega"></div><button class="chipnav next" id="chNext" type="button" aria-label="Próximos meses">›</button></div>
   <select id="month" class="srOnly" aria-hidden="true" tabindex="-1"></select>
  </div>
 
@@ -724,7 +730,21 @@ function renderChips(){
   c.addEventListener('click',()=>{if(sel.value===op.value)return;sel.value=op.value;sel.dispatchEvent(new Event('change'));renderChips()});
   box.appendChild(c)});
  const on=box.querySelector('.on');if(on)box.scrollLeft=Math.max(0,on.offsetLeft-box.clientWidth/2+on.offsetWidth/2);
+ setTimeout(navChips,0);
 }
+// navegação dos meses no computador: setas, roda do mouse e arrastar
+function navChips(){const b=$('chips');if(!b)return;const max=b.scrollWidth-b.clientWidth-2;
+ $('chPrev').classList.toggle('on',b.scrollLeft>2);$('chNext').classList.toggle('on',b.scrollLeft<max)}
+{const b=$('chips');
+ $('chPrev').addEventListener('click',()=>b.scrollBy({left:-Math.max(200,b.clientWidth*.7),behavior:'smooth'}));
+ $('chNext').addEventListener('click',()=>b.scrollBy({left:Math.max(200,b.clientWidth*.7),behavior:'smooth'}));
+ b.addEventListener('scroll',navChips,{passive:true});window.addEventListener('resize',navChips);
+ b.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&b.scrollWidth>b.clientWidth){b.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+ let x0=null,s0=0,moveu=false;
+ b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;x0=e.clientX;s0=b.scrollLeft;moveu=false});
+ window.addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moveu=true;b.classList.add('drag')}if(moveu)b.scrollLeft=s0-dx});
+ window.addEventListener('pointerup',()=>{x0=null;setTimeout(()=>b.classList.remove('drag'),0)});
+ b.addEventListener('click',e=>{if(moveu){e.stopPropagation();e.preventDefault();moveu=false}},true);}
 {let q=0;const later=()=>{if(q)return;q=setTimeout(()=>{q=0;renderTicket()},16)};
  const mo=new MutationObserver(later);
  ['sc','ton','usd','status','bCbot','bBasis','bFx'].forEach(id=>mo.observe($(id),{childList:true,characterData:true,subtree:true,attributes:true}));
