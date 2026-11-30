@@ -230,7 +230,7 @@ details summary:hover{background:#f5f8f6}
 
 <aside>
  <div class="hero">
-  <span id="scLabel">Preço referência líquido — contrato atual</span>
+  <span id="scLabel">Referência de Preço (limpo e seco) · contrato atual</span>
   <strong id="sc">R$ 0,00/sc</strong>
   <div class="ref" id="deralRef"></div>
   <div class="mini"><div><span>Referência por tonelada</span><strong id="ton">R$ 0,00/t</strong></div><div><span>Paridade referência (após FOBings)</span><strong id="usd">US$ 0,00/t</strong></div></div>
@@ -248,7 +248,7 @@ details summary:hover{background:#f5f8f6}
    <div class="line"><span>− Despesas adicionais</span><b id="portOut">—</b></div>
    <div class="line"><span>− Outros descontos</span><b id="otherOut">—</b></div>
    <div class="line"><span>− Funrural</span><b id="taxOut">—</b></div>
-   <div class="line"><span>Preço referência líquido (R$/t)</span><b id="netTon">—</b></div>
+   <div class="line"><span>Referência de Preço (R$/t)</span><b id="netTon">—</b></div>
   </div>
  </details>
  <details>
@@ -390,7 +390,7 @@ function setMode(m){
  const b=store.get(bkey());$('basis').value=b!==null?b:'';
  fetchAll();
 }
-function setTitle(){$('scLabel').textContent='Preço referência líquido — '+(mode==='futuro'?'contrato futuro ('+mesNome()+')':'contrato atual');}
+function setTitle(){$('scLabel').textContent='Referência de Preço (limpo e seco) · '+(mode==='futuro'?'contrato futuro ('+mesNome()+')':'contrato atual');}
 function badge(id,st,txt){const b=$(id);b.className='badge '+st;b.textContent=txt}
 
 async function getJSON(url,opt={}){
