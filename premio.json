@@ -1,77 +1,93 @@
 {
  "fonte_nome": "FAEP/CMA",
  "fonte": "https://www.sistemafaep.org.br/cotacoes/",
- "fechamento": "26/11/2026",
+ "fechamento": "30/11/2026",
  "meses": {
-  "2026-11": 130.0,
   "2026-12": 125.0,
   "2027-01": 35.0,
   "2027-02": -10.0,
   "2027-03": -38.0,
   "2027-05": -18.0,
-  "2027-06": -3.0
+  "2027-06": -3.0,
+  "2027-07": 12.0
  },
  "fretes": {
   "Cascavel-PR-FOB": {
    "valor": 195.0,
-   "data": "26/11/2026"
+   "data": "30/11/2026"
   },
   "Londrina-PR-FOB": {
    "valor": 170.0,
-   "data": "26/11/2026"
+   "data": "30/11/2026"
   },
   "Maringá-PR-FOB": {
    "valor": 170.0,
-   "data": "26/11/2026"
+   "data": "30/11/2026"
   },
   "Pato Branco-PR-FOB": {
    "valor": 165.0,
-   "data": "26/11/2026"
+   "data": "30/11/2026"
   },
   "Ponta Grossa-PR-FOB": {
    "valor": 85.0,
-   "data": "26/11/2026"
+   "data": "30/11/2026"
   }
  },
  "frete_londrina": {
   "valor": 170.0,
-  "data": "26/11/2026",
+  "data": "30/11/2026",
   "praca": "Londrina-PR-FOB"
  },
  "deral": {
   "apucarana": {
-   "valor": 140.0,
-   "data": "27/11/2026"
+   "valor": 141.0,
+   "data": "30/11/2026"
   },
   "campo mourão": {
    "valor": 140.0,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
   },
   "cascavel": {
    "valor": 140.0,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
+  },
+  "cianorte": {
+   "valor": 0.0,
+   "data": "30/11/2026"
   },
   "cornélio procópio": {
    "valor": 140.0,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
   },
   "curitiba": {
-   "valor": 147.5,
-   "data": "27/11/2026"
+   "valor": 145.0,
+   "data": "30/11/2026"
+  },
+  "dois vizinhos": {
+   "valor": 0.0,
+   "data": "30/11/2026"
   },
   "francisco beltrão": {
    "valor": 143.0,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
   },
   "guarapuava": {
    "valor": 142.2,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
   },
   "irati": {
    "valor": 148.0,
-   "data": "27/11/2026"
+   "data": "30/11/2026"
+  },
+  "ivaiporã": {
+   "valor": 140.0,
+   "data": "30/11/2026"
+  },
+  "jacarezinho": {
+   "valor": 141.0,
+   "data": "30/11/2026"
   }
  },
  "unidade": "centavos US$/bushel",
- "atualizado_em": "2026-11-28T03:28Z"
+ "atualizado_em": "2026-12-01T03:46Z"
 }
