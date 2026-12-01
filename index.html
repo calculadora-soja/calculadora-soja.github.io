@@ -598,6 +598,7 @@ function applyFx(){
 function setMode(m){
  mode=m;$('tabAtual').classList.toggle('on',m==='atual');$('tabFut').classList.toggle('on',m==='futuro');
  $('futBox').classList.toggle('hide',m!=='futuro');$('fwdBox').classList.toggle('hide',m!=='futuro');
+ $('deralRef').classList.toggle('hide',m==='futuro'); // balcão é preço de hoje: não existe no contrato futuro
  $('fx').disabled=false;fxManual=false;
  $('fxLabelTxt').textContent=m==='futuro'?'Dólar futuro (R$/US$)':'Dólar à vista (R$/US$)';
  if(m==='atual')$('fxInfo').textContent='Fonte: AwesomeAPI (comercial)';
