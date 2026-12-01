@@ -29,8 +29,12 @@ def faep():
         for row in re.findall(r'<tr[^>]*>(.*?)</tr>', t.group(0), re.S):
             tds = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
             last = re.search(r'class="lastValue"[^>]*>(.*?)</td>', row, re.S)
-            if tds and last:
-                linhas.append((re.sub(r'<[^>]+>', '', tds[0]).strip(), last.group(1).strip()))
+            val = last.group(1).strip() if last else None
+            if tds and not val and len(tds) >= 3:  # linha sem a classe lastValue: usa a última coluna de preço (antes da variação)
+                cand = re.sub(r'<[^>]+>', '', tds[-2]).strip()
+                if re.search(r'\d', cand) and '%' not in cand: val = cand
+            if tds and val:
+                linhas.append((re.sub(r'<[^>]+>', '', tds[0]).strip(), val))
         data = None
         if datas and at:
             d, mth = map(int, datas[-1].split('/')); ya = int(at.group(1)[-4:]); ma = int(at.group(1)[3:5])
@@ -57,7 +61,8 @@ def faep():
         d = secao(r'Soja\s*\|\s*DERAL')
         out['deral'] = {}
         for nome, val in d['linhas']:
-            out['deral'][nome] = {'valor': num(val), 'data': d['data']}
+            try: out['deral'][nome] = {'valor': num(val), 'data': d['data']}
+            except ValueError: continue
             if nome.lower() == 'londrina': out['deral_londrina'] = {'valor': num(val), 'data': d['data']}
     except Exception as e: print('deral:', e)
     return out
