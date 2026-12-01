@@ -265,19 +265,14 @@ details .db{padding:0 14px 6px}
    <button class="btn" id="btnFetch" type="button" onclick="fetchAll()"><span class="spin"></span><span class="ico">↻</span><span id="btnTxt">Atualizar</span></button></div>
  </section>
 
- <button class="more hide" type="button" id="btnHist" onclick="toggleHist()"><span>📊 Ver análise: limpo e seco × balcão</span><span id="btnHistChev">›</span></button>
+ <button class="more hide" type="button" id="btnHist" onclick="toggleHist()"><span>📊 Ver histórico de preços</span><span id="btnHistChev">›</span></button>
  <section class="hist hide" id="histBox" aria-live="polite">
-  <div class="h-title" id="hTitle">Limpo e seco × balcão</div>
+  <div class="h-title" id="hTitle">Histórico de preços</div>
   <div class="h-near" id="hNear"></div>
-  <div class="h-big"><span class="v" id="hSpread">—</span><span class="p" id="hSpreadP"></span></div>
-  <span class="h-tag neu" id="hTag">—</span>
   <p class="h-read" id="hRead"></p>
-  <div class="h-stats" id="hStats"></div>
   <div id="hCharts">
-   <div class="h-leg"><span><i style="border-color:#2E7D46"></i>Limpo e seco (referência)</span><span><i style="border-color:#B07A10;border-top-style:dashed"></i>Balcão Deral</span></div>
-   <div class="h-wrap"><svg class="h-svg" id="hChart" viewBox="0 0 340 190" role="img" aria-label="Gráfico de 12 meses: preço limpo e seco e preço de balcão"></svg><div class="h-tip" id="hTip"></div></div>
-   <div class="h-sub">Descolamento: limpo e seco − balcão (R$/sc)</div>
-   <div class="h-wrap"><svg class="h-svg" id="hSpreadChart" viewBox="0 0 340 120" role="img" aria-label="Gráfico do descolamento entre limpo e seco e balcão"></svg><div class="h-tip" id="hTip2"></div></div>
+   <div class="h-leg"><span><i style="border-color:#2E7D46"></i>Contrato (limpo e seco)</span><span><i style="border-color:#B07A10;border-top-style:dashed"></i>Balcão Deral</span></div>
+   <div class="h-wrap"><svg class="h-svg" id="hChart" viewBox="0 0 340 190" role="img" aria-label="Gráfico de 12 meses: preço do contrato limpo e seco e preço de balcão"></svg><div class="h-tip" id="hTip"></div></div>
    <details><summary>Ver tabela mês a mês</summary><table id="hTable"></table></details>
   </div>
   <p class="h-src" id="hSrc"></p>
@@ -521,7 +516,7 @@ function desenha(svg,tip,datas,series,opt){
  hit.addEventListener('pointerleave',()=>{hv.style.display='none';tip.style.display='none'});}
 let histBusy=false,histSig='',histOpen=false;
 function toggleHist(){histOpen=!histOpen;$('histBox').classList.toggle('hide',!histOpen);
- $('btnHist').firstElementChild.textContent=histOpen?'📊 Ocultar análise':'📊 Ver análise: limpo e seco × balcão';$('btnHistChev').textContent=histOpen?'⌄':'›';
+ $('btnHist').firstElementChild.textContent=histOpen?'📊 Ocultar histórico':'📊 Ver histórico de preços';$('btnHistChev').textContent=histOpen?'⌄':'›';
  if(histOpen){histSig='';renderHist();setTimeout(()=>$('histBox').scrollIntoView({behavior:'smooth',block:'start'}),60)}}
 async function renderHist(){
  const box=$('histBox');if(!box||!cfg||!premio||histBusy)return;histBusy=true;
@@ -530,51 +525,27 @@ async function renderHist(){
   if(!b){box.classList.add('hide');$('btnHist').classList.add('hide');return;}
   $('btnHist').classList.remove('hide');box.classList.toggle('hide',!histOpen);
   await loadHist();
-  const liveOk=mode==='atual'&&$('sc').textContent.startsWith('R$');
-  const live=liveOk?Number($('sc').textContent.replace(/[^\d,-]/g,'').replace(',','.')):null;
-  const sig=[b.key,b.valor,live,n('frete'),n('fob'),n('port'),n('other'),n('funrural'),hist&&hist.atualizado_em].join('|');
+  const sig=[b.key,b.valor,n('frete'),n('fob'),n('port'),n('other'),n('funrural'),hist&&hist.atualizado_em].join('|');
   if(sig===histSig)return;histSig=sig;
-  $('hTitle').textContent='Limpo e seco × balcão · núcleo '+b.nome+' (Deral)';
+  $('hTitle').textContent='Histórico de preços · núcleo '+b.nome+' (Deral)';
   $('hNear').textContent='Balcão mais próximo de '+cfg.cidade+(b.km!=null?' · '+Math.round(b.km)+' km':'')+' · Deral '+(b.data||'').slice(0,5)+': '+brl(b.valor)+'/sc';
-  if($('frete').value===''){$('hSpread').textContent='—';$('hSpreadP').textContent='';$('hTag').className='h-tag neu';$('hTag').textContent='Informe o frete';
-   $('hRead').textContent='O descolamento usa o seu frete. Informe o frete até o porto para comparar.';$('hStats').innerHTML='';$('hCharts').style.display='none';$('hSrc').textContent='';return;}
-  // série diária do núcleo
+  if($('frete').value===''){$('hRead').textContent='Informe o frete até o porto para calcular o preço do contrato no histórico.';$('hCharts').style.display='none';$('hSrc').textContent='';return;}
   const serie=((hist&&hist.serie)||[]).map(x=>{const bal=x.balcao&&(x.balcao[b.key]??x.balcao[Object.keys(x.balcao).find(k=>norm(k)===b.key)]);
-   const ls=lsDia(x);return (bal>0&&ls!=null)?{d:x.d,ls,bal,sp:ls-bal}:null}).filter(Boolean);
+   const ls=lsDia(x);return (bal>0||ls!=null)?{d:x.d,ls,bal:bal>0?bal:null}:null}).filter(Boolean);
   const um=new Date();um.setDate(um.getDate()-366);const ini=um.toISOString().slice(0,10);
   const s12=serie.filter(x=>x.d>=ini);
-  const spAtual=live!=null?live-b.valor:(s12.length?s12[s12.length-1].sp:null);
-  const lsAtual=live!=null?live:(s12.length?s12[s12.length-1].ls:null);
-  $('hSpread').textContent=spAtual==null?'—':'R$ '+r1(spAtual)+'/sc';
-  $('hSpreadP').textContent=spAtual==null?'':'de descolamento hoje · '+(spAtual/lsAtual*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% abaixo do limpo e seco';
-  const sps=s12.map(x=>x.sp);
-  const med=sps.reduce((a,v)=>a+v,0)/(sps.length||1),p25=quantil(sps,.25),p75=quantil(sps,.75);
-  const tag=$('hTag'),rd=$('hRead');
-  if(sps.length<20||spAtual==null){tag.className='h-tag neu';tag.textContent='Histórico em formação';
-   rd.textContent=(sps.length?sps.length+' dia'+(sps.length>1?'s':'')+' registrados até agora. ':'')+'A leitura do momento aparece quando houver pelo menos 20 dias de histórico para este núcleo.';}
-  else{const pct=Math.round(sps.filter(v=>v<spAtual).length/sps.length*100);
-   if(spAtual<=p25){tag.className='h-tag bom';tag.textContent='Balcão perto do limpo e seco';
-    rd.textContent='O balcão de '+b.nome+' está pagando R$ '+r1(spAtual)+' abaixo do limpo e seco, menos que em '+(100-pct)+'% dos dias do último ano (média R$ '+r1(med)+'). Em termos relativos, o balcão está pagando bem.';}
-   else if(spAtual>=p75){tag.className='h-tag ruim';tag.textContent='Balcão descolado';
-    rd.textContent='O balcão está R$ '+r1(spAtual)+' abaixo do limpo e seco, mais que em '+pct+'% dos dias do último ano (média R$ '+r1(med)+'). O comprador local está ficando com margem acima do normal: vale buscar outras ofertas (trading, cooperativa, venda FOB) ou acompanhar até o descolamento fechar.';}
-   else{tag.className='h-tag neu';tag.textContent='Descolamento normal';
-    rd.textContent='O descolamento de R$ '+r1(spAtual)+' está dentro da faixa comum do último ano (metade dos dias ficou entre R$ '+r1(p25)+' e R$ '+r1(p75)+').';}
-   rd.textContent+=' Leitura de referência, não é recomendação.';}
-  $('hStats').innerHTML=sps.length?[['Hoje',spAtual],['Média 12m',med],['Menor',Math.min(...sps)],['Maior',Math.max(...sps)]]
-   .map(([l,v])=>'<div><small>'+l+'</small><b>'+(v==null?'—':'R$ '+r1(v))+'</b></div>').join(''):'';
-  // gráficos
+  $('hRead').textContent=s12.length<2?'Histórico em formação: os preços são gravados uma vez por dia útil e o gráfico aparece a partir do 2º dia.':
+   'Evolução dos últimos 12 meses: preço do contrato (limpo e seco, calculado com os seus custos) e preço de balcão do Deral no núcleo '+b.nome+'.';
   if(s12.length>=2){$('hCharts').style.display='';const datas=s12.map(x=>x.d);
-   desenha($('hChart'),$('hTip'),datas,[{v:s12.map(x=>x.ls),cor:C_LS,label:'L&S'},{v:s12.map(x=>x.bal),cor:C_BAL,dash:'5 4',label:'Bal'}],
-    {h:190,mr:52,endLabels:true,tipLines:i=>['Limpo e seco: R$ '+r1(s12[i].ls),'Balcão: R$ '+r1(s12[i].bal),'Descolamento: R$ '+r1(s12[i].sp)]});
-   desenha($('hSpreadChart'),$('hTip2'),datas,[{v:s12.map(x=>x.sp),cor:'#4C5E52',label:''}],
-    {h:120,area:true,zero:true,refs:[{v:med,label:'média '+r1(med)}],tipLines:i=>['Descolamento: R$ '+r1(s12[i].sp),'('+r1(s12[i].sp/s12[i].ls*100)+'% do limpo e seco)']});
-   // tabela mensal
+   desenha($('hChart'),$('hTip'),datas,[{v:s12.map(x=>x.ls),cor:C_LS,label:'Contr.'},{v:s12.map(x=>x.bal),cor:C_BAL,dash:'5 4',label:'Balcão'}],
+    {h:200,mr:60,endLabels:true,tipLines:i=>['Contrato (limpo e seco): '+(s12[i].ls!=null?'R$ '+r1(s12[i].ls):'—'),'Balcão: '+(s12[i].bal!=null?'R$ '+r1(s12[i].bal):'—')]});
    const porMes={};s12.forEach(x=>{const m=x.d.slice(0,7);(porMes[m]=porMes[m]||[]).push(x)});
-   $('hTable').innerHTML='<tr><th>Mês</th><th>Limpo e seco</th><th>Balcão</th><th>Descolamento</th></tr>'+Object.keys(porMes).sort().reverse().map(m=>{const a=porMes[m],av=k=>a.reduce((s,x)=>s+x[k],0)/a.length;
-    return '<tr><td>'+MES3[+m.slice(5)-1]+'/'+m.slice(2,4)+'</td><td>'+r1(av('ls'))+'</td><td>'+r1(av('bal'))+'</td><td>'+r1(av('sp'))+'</td></tr>'}).join('');}
+   const av=(a,k)=>{const v=a.map(x=>x[k]).filter(v=>v!=null);return v.length?r1(v.reduce((s,x)=>s+x,0)/v.length):'—'};
+   $('hTable').innerHTML='<tr><th>Mês</th><th>Contrato (limpo e seco)</th><th>Balcão</th></tr>'+Object.keys(porMes).sort().reverse().map(m=>
+    '<tr><td>'+MES3[+m.slice(5)-1]+'/'+m.slice(2,4)+'</td><td>'+av(porMes[m],'ls')+'</td><td>'+av(porMes[m],'bal')+'</td></tr>').join('');}
   else $('hCharts').style.display='none';
   $('hSrc').textContent='Limpo e seco do dia = CBOT 1º vencimento + prêmio Paranaguá do mês, em reais pelo PTAX, menos os seus custos de hoje (frete, FOBings, descontos e Funrural). '+
-   'Os custos ficam fixos no período, então o gráfico mostra só o movimento do mercado contra o balcão. '+(hist&&hist.fontes?'Fontes: '+hist.fontes+'.':'Fontes: Deral/Seab-PR, FAEP/CMA, Banco Central, CBOT.');
+   'Os custos ficam fixos no período, então a linha do contrato mostra só o movimento do mercado. '+(hist&&hist.fontes?'Fontes: '+hist.fontes+'.':'Fontes: Deral/Seab-PR, FAEP/CMA, Banco Central, CBOT.');
  }catch(e){console.log('hist',e)}finally{histBusy=false}}
 function showRefs(){
  if(!cfg)return;
