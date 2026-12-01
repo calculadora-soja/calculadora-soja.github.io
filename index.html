@@ -101,6 +101,29 @@ button,input,select{font:inherit;color:inherit}
 .more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;min-height:52px;padding:0 16px;border-radius:var(--r);border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px;cursor:pointer}
 .disc{font-size:12.5px;color:var(--ink2);line-height:1.5;margin:16px 4px 0}
 
+/* ---------- limpo e seco × balcão ---------- */
+.more.hide{display:none}
+.hist{background:var(--paper);border-radius:18px;box-shadow:0 1px 0 #C9D2C4,0 14px 30px -18px #15261B55;margin-top:14px;padding:18px 18px 14px}
+.hist.hide{display:none}
+.h-title{font-size:14px;font-weight:600;color:var(--ink2)}
+.h-near{font-size:13px;color:var(--ink3);margin-top:2px}
+.h-big{display:flex;gap:10px;align-items:baseline;margin:8px 0 0;flex-wrap:wrap}
+.h-big .v{font-family:var(--cond);font-size:34px;font-weight:700;color:var(--ink);line-height:1}
+.h-big .p{font-size:15px;color:var(--ink2)}
+.h-tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;margin:8px 0 4px}
+.h-tag.bom{background:#E3F1E6;color:#1F5A33}.h-tag.neu{background:#EEF1EC;color:var(--ink2)}.h-tag.ruim{background:#F8EBD3;color:#7A520A}
+.h-read{font-size:14.5px;line-height:1.45;color:var(--ink);margin:4px 0 10px}
+.h-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
+.h-stats div{background:#F3F6F1;border-radius:10px;padding:7px 8px}.h-stats small{display:block;font-size:11.5px;color:var(--ink2)}.h-stats b{font-size:15px;color:var(--ink)}
+.h-leg{display:flex;gap:14px;font-size:13px;color:var(--ink2);margin:12px 0 2px;flex-wrap:wrap}
+.h-leg i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.h-wrap{position:relative}
+.h-svg{width:100%;height:auto;display:block;touch-action:pan-y;overflow:visible}
+.h-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:7px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:3}
+.h-sub{font-size:13px;font-weight:600;color:var(--ink2);margin:14px 0 2px}
+.h-src{font-size:12px;color:var(--ink3);margin:10px 0 0;line-height:1.45}
+.hist details{margin-top:10px;font-size:13px;color:var(--ink2)}.hist summary{cursor:pointer;font-weight:600}
+.hist table{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}.hist td,.hist th{padding:5px 2px;text-align:right;border-bottom:1px solid var(--line);font-weight:400}.hist th{color:var(--ink2);font-size:12px}.hist td:first-child,.hist th:first-child{text-align:left}
 /* ---------- gaveta de ajuste ---------- */
 .scrim{position:fixed;inset:0;background:#15261B66;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -242,6 +265,23 @@ details .db{padding:0 14px 6px}
    <button class="btn" id="btnFetch" type="button" onclick="fetchAll()"><span class="spin"></span><span class="ico">↻</span><span id="btnTxt">Atualizar</span></button></div>
  </section>
 
+ <button class="more hide" type="button" id="btnHist" onclick="toggleHist()"><span>📊 Ver análise: limpo e seco × balcão</span><span id="btnHistChev">›</span></button>
+ <section class="hist hide" id="histBox" aria-live="polite">
+  <div class="h-title" id="hTitle">Limpo e seco × balcão</div>
+  <div class="h-near" id="hNear"></div>
+  <div class="h-big"><span class="v" id="hSpread">—</span><span class="p" id="hSpreadP"></span></div>
+  <span class="h-tag neu" id="hTag">—</span>
+  <p class="h-read" id="hRead"></p>
+  <div class="h-stats" id="hStats"></div>
+  <div id="hCharts">
+   <div class="h-leg"><span><i style="border-color:#2E7D46"></i>Limpo e seco (referência)</span><span><i style="border-color:#B07A10;border-top-style:dashed"></i>Balcão Deral</span></div>
+   <div class="h-wrap"><svg class="h-svg" id="hChart" viewBox="0 0 340 190" role="img" aria-label="Gráfico de 12 meses: preço limpo e seco e preço de balcão"></svg><div class="h-tip" id="hTip"></div></div>
+   <div class="h-sub">Descolamento: limpo e seco − balcão (R$/sc)</div>
+   <div class="h-wrap"><svg class="h-svg" id="hSpreadChart" viewBox="0 0 340 120" role="img" aria-label="Gráfico do descolamento entre limpo e seco e balcão"></svg><div class="h-tip" id="hTip2"></div></div>
+   <details><summary>Ver tabela mês a mês</summary><table id="hTable"></table></details>
+  </div>
+  <p class="h-src" id="hSrc"></p>
+ </section>
  <button class="more" type="button" data-g="gDet">Como o preço foi calculado <span>›</span></button>
  <p class="disc">Os valores são <b>preços de referência</b>, calculados com cotações públicas (CBOT, B3, câmbio e prêmio) e os custos que você informa. Não são oferta, recomendação ou garantia de preço. Confirme com o comprador antes de negociar.</p>
  <div class="adspace" id="adSpace"></div>
@@ -391,10 +431,156 @@ async function loadPremio(){
  throw new Error('arquivo de prêmio indisponível');
 }
 function refCidade(obj){if(!obj||!cfg)return null;const c=norm(cfg.cidade);for(const k in obj){if(norm(k).replace(/-pr-fob$/,'')===c)return obj[k]}return null}
+// ---------- Balcão mais próximo + histórico limpo e seco × balcão ----------
+// Núcleos regionais da Seab/Deral (sede), lat/lon aproximados
+const NUCLEOS={'apucarana':[-23.551,-51.461],'campo mourao':[-24.046,-52.378],'cascavel':[-24.955,-53.455],'cianorte':[-23.659,-52.605],
+ 'cornelio procopio':[-23.181,-50.647],'curitiba':[-25.429,-49.271],'dois vizinhos':[-25.749,-53.057],'francisco beltrao':[-26.081,-53.055],
+ 'guarapuava':[-25.391,-51.458],'irati':[-25.467,-50.651],'ivaipora':[-24.248,-51.685],'jacarezinho':[-23.161,-49.969],
+ 'laranjeiras do sul':[-25.408,-52.416],'londrina':[-23.310,-51.163],'maringa':[-23.420,-51.933],'paranavai':[-23.073,-52.465],
+ 'pato branco':[-26.229,-52.671],'pitanga':[-24.757,-51.761],'ponta grossa':[-25.095,-50.162],'toledo':[-24.725,-53.743],
+ 'umuarama':[-23.766,-53.325],'uniao da vitoria':[-26.230,-51.087]};
+const HIST_URLS=['historico.json','https://raw.githubusercontent.com/calculadora-soja/calculadora-soja.github.io/main/historico.json'];
+const C_LS='#2E7D46',C_BAL='#B07A10',MAX_KM=150;
+let hist=null,histTried=false,cidCoord=null,cidCoordId=null,balcaoSel=null;
+const titleNuc=k=>k.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Do|Da|De)\b/g,x=>x.toLowerCase());
+function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r;
+ const h=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+async function coordCidade(){
+ if(!cfg)return null;if(cidCoordId===cfg.cidadeId&&cidCoord)return cidCoord;
+ const k='coord_'+cfg.cidadeId;let c=jget(k);
+ if(!c&&NUCLEOS[norm(cfg.cidade)]&&cfg.uf==='PR')c=NUCLEOS[norm(cfg.cidade)];
+ if(!c){try{const m=await getJSON('https://servicodados.ibge.gov.br/api/v3/malhas/municipios/'+cfg.cidadeId+'/metadados');
+  const ce=(Array.isArray(m)?m[0]:m).centroide;c=[+ce.latitude,+ce.longitude];jset(k,c);}catch(e){c=null}}
+ cidCoordId=cfg.cidadeId;cidCoord=c;return c;}
+// núcleos Deral com preço, do mais perto para o mais longe
+function nucleosPerto(coord){
+ if(!premio||!premio.deral)return [];
+ const out=[];for(const nome in premio.deral){const v=premio.deral[nome];const key=norm(nome);
+  if(!v||!(v.valor>0)||!NUCLEOS[key])continue;out.push({key,nome:titleNuc(nome),valor:v.valor,data:v.data,km:coord?km(coord,NUCLEOS[key]):null});}
+ if(premio.deral_londrina&&!out.some(o=>o.key==='londrina')&&premio.deral_londrina.valor>0)
+  out.push({key:'londrina',nome:'Londrina',valor:premio.deral_londrina.valor,data:premio.deral_londrina.data,km:coord?km(coord,NUCLEOS.londrina):null});
+ return out.sort((a,b)=>(a.km??1e9)-(b.km??1e9));}
+async function balcaoMaisPerto(){
+ if(!cfg||!premio)return null;const c=await coordCidade();
+ if(!c){if(cfg.uf!=='PR')return null;const l=nucleosPerto(null).find(o=>o.key===norm(cfg.cidade));return l||null;}
+ const l=nucleosPerto(c);if(!l.length||l[0].km>MAX_KM)return null;return l[0];}
+async function loadHist(){
+ if(hist||histTried)return hist;histTried=true;
+ for(const u of HIST_URLS){try{hist=await getJSON(u+'?t='+Date.now());return hist}catch(e){}}
+ return null;}
+// mesma conta do ticket, com os custos que o usuário informou (constantes no período)
+function lsDia(x){
+ if(!(x.cbot>0)||!(x.fx>0)||x.premio===undefined)return null;
+ const usdAfter=(x.cbot+x.premio)/100*(1000/27.2155)-n('fob');
+ const base=usdAfter*x.fx-n('frete')-n('port')-n('other');const net=base-Math.max(0,base)*n('funrural')/100;return net*0.06;}
+function quantil(a,q){const s=[...a].sort((x,y)=>x-y);if(!s.length)return NaN;const p=(s.length-1)*q,i=Math.floor(p);return s[i]+(s[Math.min(i+1,s.length-1)]-s[i])*(p-i);}
+const r1=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dlab=d=>{const [y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
+function niceTicks(lo,hi,k){const span=hi-lo||1,step0=span/k,mag=10**Math.floor(Math.log10(step0)),f=step0/mag;
+ const step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return out;}
+function svgEl(t,a){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+// gráfico de linhas (um só eixo, R$/sc). series: [{v:[...],cor,dash,label}]
+function desenha(svg,tip,datas,series,opt){
+ const W=340,H=opt.h,ml=34,mr=opt.mr||8,mt=10,mb=22,iw=W-ml-mr,ih=H-mt-mb;svg.innerHTML='';
+ const all=series.flatMap(s=>s.v).filter(v=>v!=null&&isFinite(v));if(opt.zero)all.push(0);
+ let lo=Math.min(...all),hi=Math.max(...all);const pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ const ticks=niceTicks(lo,hi,4);lo=Math.min(lo,ticks[0]);hi=Math.max(hi,ticks[ticks.length-1]);
+ const t0=Date.parse(datas[0]),t1=Date.parse(datas[datas.length-1])||t0+1;
+ const X=d=>ml+(t1===t0?iw/2:(Date.parse(d)-t0)/(t1-t0)*iw),Y=v=>mt+(hi-v)/(hi-lo)*ih;
+ const g=svgEl('g',{});svg.appendChild(g);
+ ticks.forEach(t=>{g.appendChild(svgEl('line',{x1:ml,x2:W-mr,y1:Y(t),y2:Y(t),stroke:t===0&&opt.zero?'#9AA79E':'#E4E9E1','stroke-width':1}));
+  const tx=svgEl('text',{x:ml-5,y:Y(t)+3.5,'text-anchor':'end','font-size':10,fill:'#7D8D82'});tx.textContent=Math.round(t);g.appendChild(tx);});
+ // meses no eixo x
+ let lastM='';const meses=[];datas.forEach(d=>{const m=d.slice(0,7);if(m!==lastM){lastM=m;meses.push(d)}});
+ const passo=Math.max(1,Math.ceil(meses.length/6));
+ meses.forEach((d,i)=>{if(i%passo)return;const x=X(d);if(x<ml+4)return;const tx=svgEl('text',{x,y:H-6,'text-anchor':'middle','font-size':10,fill:'#7D8D82'});
+  tx.textContent=MES3[+d.slice(5,7)-1]+(d.slice(5,7)==='01'||i===0?'/'+d.slice(2,4):'');g.appendChild(tx);});
+ if(opt.area){const s=series[0];let p='',first=null,last=null;s.v.forEach((v,i)=>{if(v==null)return;const x=X(datas[i]);p+=(p?'L':'M')+x.toFixed(1)+' '+Y(v).toFixed(1);if(first===null)first=x;last=x;});
+  if(p)g.appendChild(svgEl('path',{d:p+'L'+last.toFixed(1)+' '+Y(Math.max(lo,0)).toFixed(1)+'L'+first.toFixed(1)+' '+Y(Math.max(lo,0)).toFixed(1)+'Z',fill:'#7D8D82','fill-opacity':.16}));}
+ (opt.refs||[]).forEach(r=>{g.appendChild(svgEl('line',{x1:ml,x2:W-mr,y1:Y(r.v),y2:Y(r.v),stroke:'#4C5E52','stroke-width':1,'stroke-dasharray':'3 3'}));
+  const tx=svgEl('text',{x:W-mr,y:Y(r.v)-4,'text-anchor':'end','font-size':10,fill:'#4C5E52'});tx.textContent=r.label;g.appendChild(tx);});
+ series.forEach(s=>{let p='';s.v.forEach((v,i)=>{if(v==null||!isFinite(v)){return}p+=(p&&s.v[i-1]!=null?'L':'M')+X(datas[i]).toFixed(1)+' '+Y(v).toFixed(1)});
+  g.appendChild(svgEl('path',{d:p,fill:'none',stroke:s.cor,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash||''}));});
+ // rótulos diretos no fim das linhas
+ if(opt.endLabels){const ends=series.map(s=>{let i=s.v.length-1;while(i>=0&&s.v[i]==null)i--;return i<0?null:{s,i,y:Y(s.v[i])}}).filter(Boolean).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<12)ends[k].y=ends[k-1].y+12;
+  ends.forEach(e=>{g.appendChild(svgEl('circle',{cx:X(datas[e.i]),cy:Y(e.s.v[e.i]),r:3.5,fill:e.s.cor,stroke:'#fff','stroke-width':2}));
+   const tx=svgEl('text',{x:X(datas[e.i])+7,y:e.y+3.5,'font-size':10.5,'font-weight':700,fill:'#15261B'});tx.textContent=e.s.label+' '+Math.round(e.s.v[e.i]);g.appendChild(tx);});}
+ // hover: linha vertical + pontos + tooltip
+ const hv=svgEl('g',{style:'display:none'});const vl=svgEl('line',{y1:mt,y2:mt+ih,stroke:'#15261B','stroke-width':1,'stroke-opacity':.35});hv.appendChild(vl);
+ const dots=series.map(s=>{const c=svgEl('circle',{r:4,fill:s.cor,stroke:'#fff','stroke-width':2});hv.appendChild(c);return c});svg.appendChild(hv);
+ const hit=svgEl('rect',{x:ml,y:0,width:iw,height:H,fill:'transparent'});svg.appendChild(hit);
+ const mover=ev=>{const b=svg.getBoundingClientRect(),sx=(ev.clientX-b.left)*W/b.width;let best=0,bd=1e9;datas.forEach((d,i)=>{const dd=Math.abs(X(d)-sx);if(dd<bd){bd=dd;best=i}});
+  const x=X(datas[best]);vl.setAttribute('x1',x);vl.setAttribute('x2',x);hv.style.display='';
+  series.forEach((s,k)=>{const v=s.v[best];if(v==null){dots[k].style.display='none';return}dots[k].style.display='';dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',Y(v))});
+  tip.innerHTML='<b>'+dlab(datas[best])+'</b><br>'+opt.tipLines(best).join('<br>');tip.style.display='block';
+  const px=x*b.width/W,top=Math.min(...series.map(s=>s.v[best]).filter(v=>v!=null).map(Y))*b.height/H;
+  tip.style.left=Math.max(70,Math.min(b.width-70,px))+'px';tip.style.top=(top-8)+'px';};
+ hit.addEventListener('pointermove',mover);hit.addEventListener('pointerdown',mover);
+ hit.addEventListener('pointerleave',()=>{hv.style.display='none';tip.style.display='none'});}
+let histBusy=false,histSig='',histOpen=false;
+function toggleHist(){histOpen=!histOpen;$('histBox').classList.toggle('hide',!histOpen);
+ $('btnHist').firstElementChild.textContent=histOpen?'📊 Ocultar análise':'📊 Ver análise: limpo e seco × balcão';$('btnHistChev').textContent=histOpen?'⌄':'›';
+ if(histOpen){histSig='';renderHist();setTimeout(()=>$('histBox').scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+async function renderHist(){
+ const box=$('histBox');if(!box||!cfg||!premio||histBusy)return;histBusy=true;
+ try{
+  const b=await balcaoMaisPerto();balcaoSel=b;
+  if(!b){box.classList.add('hide');$('btnHist').classList.add('hide');return;}
+  $('btnHist').classList.remove('hide');box.classList.toggle('hide',!histOpen);
+  await loadHist();
+  const liveOk=mode==='atual'&&$('sc').textContent.startsWith('R$');
+  const live=liveOk?Number($('sc').textContent.replace(/[^\d,-]/g,'').replace(',','.')):null;
+  const sig=[b.key,b.valor,live,n('frete'),n('fob'),n('port'),n('other'),n('funrural'),hist&&hist.atualizado_em].join('|');
+  if(sig===histSig)return;histSig=sig;
+  $('hTitle').textContent='Limpo e seco × balcão · núcleo '+b.nome+' (Deral)';
+  $('hNear').textContent='Balcão mais próximo de '+cfg.cidade+(b.km!=null?' · '+Math.round(b.km)+' km':'')+' · Deral '+(b.data||'').slice(0,5)+': '+brl(b.valor)+'/sc';
+  if($('frete').value===''){$('hSpread').textContent='—';$('hSpreadP').textContent='';$('hTag').className='h-tag neu';$('hTag').textContent='Informe o frete';
+   $('hRead').textContent='O descolamento usa o seu frete. Informe o frete até o porto para comparar.';$('hStats').innerHTML='';$('hCharts').style.display='none';$('hSrc').textContent='';return;}
+  // série diária do núcleo
+  const serie=((hist&&hist.serie)||[]).map(x=>{const bal=x.balcao&&(x.balcao[b.key]??x.balcao[Object.keys(x.balcao).find(k=>norm(k)===b.key)]);
+   const ls=lsDia(x);return (bal>0&&ls!=null)?{d:x.d,ls,bal,sp:ls-bal}:null}).filter(Boolean);
+  const um=new Date();um.setDate(um.getDate()-366);const ini=um.toISOString().slice(0,10);
+  const s12=serie.filter(x=>x.d>=ini);
+  const spAtual=live!=null?live-b.valor:(s12.length?s12[s12.length-1].sp:null);
+  const lsAtual=live!=null?live:(s12.length?s12[s12.length-1].ls:null);
+  $('hSpread').textContent=spAtual==null?'—':'R$ '+r1(spAtual)+'/sc';
+  $('hSpreadP').textContent=spAtual==null?'':'de descolamento hoje · '+(spAtual/lsAtual*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'% abaixo do limpo e seco';
+  const sps=s12.map(x=>x.sp);
+  const med=sps.reduce((a,v)=>a+v,0)/(sps.length||1),p25=quantil(sps,.25),p75=quantil(sps,.75);
+  const tag=$('hTag'),rd=$('hRead');
+  if(sps.length<20||spAtual==null){tag.className='h-tag neu';tag.textContent='Histórico em formação';
+   rd.textContent=(sps.length?sps.length+' dia'+(sps.length>1?'s':'')+' registrados até agora. ':'')+'A leitura do momento aparece quando houver pelo menos 20 dias de histórico para este núcleo.';}
+  else{const pct=Math.round(sps.filter(v=>v<spAtual).length/sps.length*100);
+   if(spAtual<=p25){tag.className='h-tag bom';tag.textContent='Balcão perto do limpo e seco';
+    rd.textContent='O balcão de '+b.nome+' está pagando R$ '+r1(spAtual)+' abaixo do limpo e seco, menos que em '+(100-pct)+'% dos dias do último ano (média R$ '+r1(med)+'). Em termos relativos, o balcão está pagando bem.';}
+   else if(spAtual>=p75){tag.className='h-tag ruim';tag.textContent='Balcão descolado';
+    rd.textContent='O balcão está R$ '+r1(spAtual)+' abaixo do limpo e seco, mais que em '+pct+'% dos dias do último ano (média R$ '+r1(med)+'). O comprador local está ficando com margem acima do normal: vale buscar outras ofertas (trading, cooperativa, venda FOB) ou acompanhar até o descolamento fechar.';}
+   else{tag.className='h-tag neu';tag.textContent='Descolamento normal';
+    rd.textContent='O descolamento de R$ '+r1(spAtual)+' está dentro da faixa comum do último ano (metade dos dias ficou entre R$ '+r1(p25)+' e R$ '+r1(p75)+').';}
+   rd.textContent+=' Leitura de referência, não é recomendação.';}
+  $('hStats').innerHTML=sps.length?[['Hoje',spAtual],['Média 12m',med],['Menor',Math.min(...sps)],['Maior',Math.max(...sps)]]
+   .map(([l,v])=>'<div><small>'+l+'</small><b>'+(v==null?'—':'R$ '+r1(v))+'</b></div>').join(''):'';
+  // gráficos
+  if(s12.length>=2){$('hCharts').style.display='';const datas=s12.map(x=>x.d);
+   desenha($('hChart'),$('hTip'),datas,[{v:s12.map(x=>x.ls),cor:C_LS,label:'L&S'},{v:s12.map(x=>x.bal),cor:C_BAL,dash:'5 4',label:'Bal'}],
+    {h:190,mr:52,endLabels:true,tipLines:i=>['Limpo e seco: R$ '+r1(s12[i].ls),'Balcão: R$ '+r1(s12[i].bal),'Descolamento: R$ '+r1(s12[i].sp)]});
+   desenha($('hSpreadChart'),$('hTip2'),datas,[{v:s12.map(x=>x.sp),cor:'#4C5E52',label:''}],
+    {h:120,area:true,zero:true,refs:[{v:med,label:'média '+r1(med)}],tipLines:i=>['Descolamento: R$ '+r1(s12[i].sp),'('+r1(s12[i].sp/s12[i].ls*100)+'% do limpo e seco)']});
+   // tabela mensal
+   const porMes={};s12.forEach(x=>{const m=x.d.slice(0,7);(porMes[m]=porMes[m]||[]).push(x)});
+   $('hTable').innerHTML='<tr><th>Mês</th><th>Limpo e seco</th><th>Balcão</th><th>Descolamento</th></tr>'+Object.keys(porMes).sort().reverse().map(m=>{const a=porMes[m],av=k=>a.reduce((s,x)=>s+x[k],0)/a.length;
+    return '<tr><td>'+MES3[+m.slice(5)-1]+'/'+m.slice(2,4)+'</td><td>'+r1(av('ls'))+'</td><td>'+r1(av('bal'))+'</td><td>'+r1(av('sp'))+'</td></tr>'}).join('');}
+  else $('hCharts').style.display='none';
+  $('hSrc').textContent='Limpo e seco do dia = CBOT 1º vencimento + prêmio Paranaguá do mês, em reais pelo PTAX, menos os seus custos de hoje (frete, FOBings, descontos e Funrural). '+
+   'Os custos ficam fixos no período, então o gráfico mostra só o movimento do mercado contra o balcão. '+(hist&&hist.fontes?'Fontes: '+hist.fontes+'.':'Fontes: Deral/Seab-PR, FAEP/CMA, Banco Central, CBOT.');
+ }catch(e){console.log('hist',e)}finally{histBusy=false}}
 function showRefs(){
  if(!cfg)return;
- let d=null;if(cfg.uf==='PR'&&premio){d=refCidade(premio.deral);if(!d&&norm(cfg.cidade)==='londrina')d=premio.deral_londrina;}
- $('deralRef').innerHTML=d?'Balcão '+cfg.cidade+' (Deral '+d.data.slice(0,5)+'): <b>'+brl(d.valor)+'/sc</b>':'';
+ balcaoMaisPerto().then(d=>{
+  $('deralRef').innerHTML=d?'Balcão '+(d.key===norm(cfg.cidade)?cfg.cidade:'mais próximo · '+d.nome+(d.km!=null?' ('+Math.round(d.km)+' km)':''))+' · Deral '+(d.data||'').slice(0,5)+': <b>'+brl(d.valor)+'/sc</b>':'';
+  renderHist();}).catch(()=>{});
  let f=null;if(cfg.uf==='PR'&&porto().id==='paranagua'&&premio){f=refCidade(premio.fretes);if(!f&&norm(cfg.cidade)==='londrina')f=premio.frete_londrina;}
  $('freteInfo').textContent='Frete '+cfg.cidade+' → '+porto().nome+'. Editável — o valor digitado fica salvo para esta rota.'+(f?' Referência CMA/FAEP ('+f.data.slice(0,5)+'): '+f.valor.toLocaleString('pt-BR',{minimumFractionDigits:2})+'.':'');
 }
@@ -697,6 +883,7 @@ const num2=(v,d)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:d,maxi
 let lastP='';
 function renderTicket(){
  if(!cfg)return;
+ setTimeout(renderHist,0);
  const s=$('sc').textContent,pb=$('priceBox'),pv=$('pVal');
  if(s.startsWith('R$')){pb.classList.remove('msg');pv.textContent=s.replace(/^R\$\s*/,'').replace('/sc','');
   const ut=Number($('usd').textContent.replace(/[^\d.-]/g,''));$('pSub').innerHTML='<b>'+$('ton').textContent.replace('/t','')+'</b> por tonelada · US$ '+num2(ut,2)+'/t no porto';}
