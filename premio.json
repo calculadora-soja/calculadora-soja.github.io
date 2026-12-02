@@ -3,13 +3,13 @@
  "fonte": "https://www.sistemafaep.org.br/cotacoes/",
  "fechamento": "30/11/2026",
  "meses": {
-  "2026-12": 125.0,
-  "2027-01": 35.0,
-  "2027-02": -10.0,
-  "2027-03": -38.0,
+  "2026-12": 100.0,
+  "2027-01": 60.0,
+  "2027-02": -3.0,
+  "2027-03": -30.0,
   "2027-05": -18.0,
   "2027-06": -3.0,
-  "2027-07": 12.0
+  "2027-07": 25.0
  },
  "fretes": {
   "Cascavel-PR-FOB": {
@@ -86,8 +86,48 @@
   "jacarezinho": {
    "valor": 141.0,
    "data": "30/11/2026"
+  },
+  "londrina": {
+   "valor": 141.0,
+   "data": "30/11/2026"
+  },
+  "maringá": {
+   "valor": 141.0,
+   "data": "30/11/2026"
+  },
+  "paranavai": {
+   "valor": 140.0,
+   "data": "30/11/2026"
+  },
+  "pato branco": {
+   "valor": 142.5,
+   "data": "30/11/2026"
+  },
+  "pitanga": {
+   "valor": 141.3,
+   "data": "30/11/2026"
+  },
+  "ponta grossa": {
+   "valor": 142.2,
+   "data": "30/11/2026"
+  },
+  "toledo": {
+   "valor": 140.0,
+   "data": "30/11/2026"
+  },
+  "umuarama": {
+   "valor": 140.0,
+   "data": "30/11/2026"
+  },
+  "união da vitória": {
+   "valor": 144.0,
+   "data": "30/11/2026"
   }
  },
+ "deral_londrina": {
+  "valor": 141.0,
+  "data": "30/11/2026"
+ },
  "unidade": "centavos US$/bushel",
- "atualizado_em": "2026-12-01T10:08Z"
+ "atualizado_em": "2026-12-02T11:44Z"
 }
