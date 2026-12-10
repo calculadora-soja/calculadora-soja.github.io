@@ -1,41 +1,41 @@
 {
  "fonte_nome": "FAEP/CMA",
  "fonte": "https://www.sistemafaep.org.br/cotacoes/",
- "fechamento": "07/12/2026",
+ "fechamento": "08/12/2026",
  "meses": {
   "2026-12": 95.0,
   "2027-01": 50.0,
   "2027-02": -10.0,
-  "2027-03": -25.0,
-  "2027-05": -20.0,
-  "2027-06": -2.0,
-  "2027-07": 14.0
+  "2027-03": -30.0,
+  "2027-05": -15.0,
+  "2027-06": 2.0,
+  "2027-07": 18.0
  },
  "fretes": {
   "Cascavel-PR-FOB": {
    "valor": 195.0,
-   "data": "07/12/2026"
+   "data": "08/12/2026"
   },
   "Londrina-PR-FOB": {
    "valor": 170.0,
-   "data": "07/12/2026"
+   "data": "08/12/2026"
   },
   "Maringá-PR-FOB": {
    "valor": 170.0,
-   "data": "07/12/2026"
+   "data": "08/12/2026"
   },
   "Pato Branco-PR-FOB": {
    "valor": 165.0,
-   "data": "07/12/2026"
+   "data": "08/12/2026"
   },
   "Ponta Grossa-PR-FOB": {
    "valor": 85.0,
-   "data": "07/12/2026"
+   "data": "08/12/2026"
   }
  },
  "frete_londrina": {
   "valor": 170.0,
-  "data": "07/12/2026",
+  "data": "08/12/2026",
   "praca": "Londrina-PR-FOB"
  },
  "deral": {
@@ -129,5 +129,5 @@
   "data": "30/11/2026"
  },
  "unidade": "centavos US$/bushel",
- "atualizado_em": "2026-12-09T06:03Z"
+ "atualizado_em": "2026-12-10T04:02Z"
 }
