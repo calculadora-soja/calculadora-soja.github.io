@@ -1,0 +1,30 @@
+name: Atualizar cotações (CBOT e dólar B3)
+on:
+  schedule:
+    # a cada 15 min, de domingo à noite a sexta (horário UTC; CBOT abre domingo 19h CT)
+    - cron: '*/15 * * * 1-5'
+    - cron: '*/15 23 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cotacoes
+  cancel-in-progress: false
+jobs:
+  cotacoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/cotacoes.mjs
+      - run: |
+          git config user.name "cotacoes-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cotacoes.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza cotações"
+          # outro robô (prêmio) pode ter enviado algo no meio tempo
+          git pull --rebase -q && git push
