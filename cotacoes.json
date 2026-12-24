@@ -1,124 +1,124 @@
 {
- "atualizado_em": "2026-12-23T20:45:49.325Z",
+ "atualizado_em": "2026-12-24T01:14:02.863Z",
  "fonte": "TradingView",
  "q": {
   "CBOT:ZS1!": {
-   "p": 1284.25,
+   "p": 1284.75,
    "d": "Soybean Futures",
-   "t": 1798053599.872706
+   "t": 1798074185.537409
   },
   "CBOT:ZSF2027": {
    "p": 1284.75,
    "d": "Soybean Futures (Jan 2027)",
-   "t": 1798053599.872669
+   "t": 1798060531.459228
   },
   "BMFBOVESPA:DOLF2027": {
-   "p": 5651.5,
+   "p": 5652.698,
    "d": "US Dollar Futures (Jan 2027)",
-   "t": 1798057414.645594
+   "t": 1798061397.246061
   },
   "BMFBOVESPA:DOLG2027": {
-   "p": 5687.5,
+   "p": 5687.41,
    "d": "US Dollar Futures (Feb 2027)",
-   "t": 1798056048.184458
+   "t": 1798061390.257362
   },
   "CBOT:ZSH2027": {
-   "p": 1284.25,
+   "p": 1284.75,
    "d": "Soybean Futures (Mar 2027)",
-   "t": 1798053599.872669
+   "t": 1798074222.944393
   },
   "BMFBOVESPA:DOLH2027": {
-   "p": 5717.78,
+   "p": 5715.106,
    "d": "US Dollar Futures (Mar 2027)",
    "t": null
   },
   "BMFBOVESPA:DOLJ2027": {
-   "p": 5754.293,
+   "p": 5751.313,
    "d": "US Dollar Futures (Apr 2027)",
    "t": 1797454172.370506
   },
   "CBOT:ZSK2027": {
-   "p": 1289.75,
+   "p": 1290.75,
    "d": "Soybean Futures (May 2027)",
-   "t": 1798053599.468604
+   "t": 1798074207.500793
   },
   "BMFBOVESPA:DOLK2027": {
-   "p": 5786.111,
+   "p": 5782.987,
    "d": "US Dollar Futures (May 2027)",
    "t": null
   },
   "BMFBOVESPA:DOLM2027": {
-   "p": 5818.476,
+   "p": 5815.01,
    "d": "US Dollar Futures (Jun 2027)",
    "t": null
   },
   "CBOT:ZSN2027": {
-   "p": 1294,
+   "p": 1294.75,
    "d": "Soybean Futures (Jul 2027)",
-   "t": 1798053599.549329
+   "t": 1798060544.651369
   },
   "BMFBOVESPA:DOLN2027": {
-   "p": 5855.045,
+   "p": 5851.491,
    "d": "US Dollar Futures (Jul 2027)",
    "t": 1797947597.636706
   },
   "CBOT:ZSQ2027": {
-   "p": 1271.5,
+   "p": 1271.25,
    "d": "Soybean Futures (Aug 2027)",
-   "t": 1798053599.468604
+   "t": 1798074207.500793
   },
   "BMFBOVESPA:DOLQ2027": {
-   "p": 5889.328,
+   "p": 5885.51,
    "d": "US Dollar Futures (Aug 2027)",
    "t": null
   },
   "CBOT:ZSU2027": {
-   "p": 1233.75,
+   "p": 1234.5,
    "d": "Soybean Futures (Sep 2027)",
-   "t": 1798053599.549329
+   "t": 1798074207.500793
   },
   "BMFBOVESPA:DOLV2027": {
-   "p": 5956.356,
+   "p": 5951.897,
    "d": "US Dollar Futures (Oct 2027)",
    "t": null
   },
   "CBOT:ZSX2027": {
-   "p": 1228.75,
+   "p": 1229.5,
    "d": "Soybean Futures (Nov 2027)",
-   "t": 1798053599.468604
+   "t": 1798060540.446317
   },
   "CBOT:ZSF2028": {
-   "p": 1239,
+   "p": 1239.5,
    "d": "Soybean Futures (Jan 2028)",
-   "t": 1798053599.468604
+   "t": 1798074005.088023
   },
   "BMFBOVESPA:DOLF2028": {
-   "p": 6049.542,
+   "p": 6043.785,
    "d": "US Dollar Futures (Jan 2028)",
    "t": null
   },
   "CBOT:ZSH2028": {
-   "p": 1237,
+   "p": 1239.25,
    "d": "Soybean Futures (Mar 2028)",
-   "t": 1798053599.468604
+   "t": 1798060539.110698
   },
   "BMFBOVESPA:DOLJ2028": {
-   "p": 6148.002,
+   "p": 6141.596,
    "d": "US Dollar Futures (Apr 2028)",
    "t": null
   },
   "CBOT:ZSK2028": {
-   "p": 1239.75,
+   "p": 1243,
    "d": "Soybean Futures (May 2028)",
-   "t": 1798053299.521741
+   "t": 1798060509.706492
   },
   "CBOT:ZSN2028": {
    "p": 1244.75,
    "d": "Soybean Futures (Jul 2028)",
-   "t": 1798053314.056604
+   "t": 1798060535.957094
   },
   "BMFBOVESPA:DOLN2028": {
-   "p": 6242.403,
+   "p": 6234.908,
    "d": "US Dollar Futures (Jul 2028)",
    "t": null
   },
@@ -133,9 +133,9 @@
    "t": 1797974116.449567
   },
   "CBOT:ZSX2028": {
-   "p": 1195.75,
+   "p": 1196,
    "d": "Soybean Futures (Nov 2028)",
-   "t": 1798053279.778472
+   "t": 1798060508.164805
   }
  }
 }
