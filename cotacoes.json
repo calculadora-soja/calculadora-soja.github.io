@@ -1,11 +1,11 @@
 {
- "atualizado_em": "2026-12-24T20:40:09.565Z",
+ "atualizado_em": "2026-12-25T00:49:56.115Z",
  "fonte": "TradingView",
  "q": {
   "CBOT:ZS1!": {
    "p": 1276.5,
    "d": "Soybean Futures",
-   "t": 1798140210.301299
+   "t": 1798156237.782396
   },
   "CBOT:ZSF2027": {
    "p": 1279,
